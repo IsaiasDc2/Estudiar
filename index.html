@@ -23,7 +23,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cpath d='M32 12l16 20-16 20-16-20z' fill='%23ffffff'/%3E%3C/svg%3E">
   <style>
 /* ==========================================================================
@@ -35,36 +35,36 @@
 :root {
   color-scheme: dark;
 
-  /* Primitivas (paleta HefestoTech) */
-  --primitive-night: #0b0e14;
-  --primitive-graphite: #121724;
-  --primitive-armor: #171e2d;
-  --primitive-armor-elevated: #1e2638;
-  --primitive-line: #2a3449;
-  --primitive-line-soft: #1a2233;
-  --primitive-ink: #f1f5f9;
-  --primitive-fog: #94a3b8;
-  --primitive-fog-deep: #7a8aa3;
-  --primitive-indigo: #6366f1;
-  --primitive-indigo-solid: #4f46e5;
-  --primitive-indigo-deep: #4338ca;
-  --primitive-sky: #0ea5e9;
-  --primitive-brass: #c9a86a;
-  --primitive-brass-deep: #8c7146;
-  --primitive-green: #10b981;
-  --primitive-green-deep: #047857;
-  --primitive-red: #e5484d;
-  --primitive-red-deep: #dc2626;
-  --primitive-amber: #f59e0b;
-  --primitive-amber-deep: #b45309;
-  --primitive-paper: #f4f6fb;
-  --primitive-paper-surface: #ffffff;
-  --primitive-paper-elevated: #eaf0f8;
-  --primitive-day-ink: #0f172a;
-  --primitive-day-muted: #475569;
-  --primitive-day-faint: #64748b;
-  --primitive-day-line: #d7dee9;
-  --primitive-day-line-soft: #e5eaf2;
+  /* Primitivas (paleta editorial "Tinta & Órbita") */
+  --primitive-night: #080a16;
+  --primitive-graphite: #101426;
+  --primitive-armor: #171c34;
+  --primitive-armor-elevated: #202746;
+  --primitive-line: #303a63;
+  --primitive-line-soft: #1c2440;
+  --primitive-ink: #f6f4ff;
+  --primitive-fog: #a7b0cf;
+  --primitive-fog-deep: #7f89ad;
+  --primitive-indigo: #8b7bff;
+  --primitive-indigo-solid: #6d5cf6;
+  --primitive-indigo-deep: #5646d6;
+  --primitive-sky: #35d4c8;
+  --primitive-brass: #e4b06b;
+  --primitive-brass-deep: #a9773c;
+  --primitive-green: #35d39a;
+  --primitive-green-deep: #0e9b6f;
+  --primitive-red: #ff6f7d;
+  --primitive-red-deep: #d93f55;
+  --primitive-amber: #f7b955;
+  --primitive-amber-deep: #c07b21;
+  --primitive-paper: #f6f3ee;
+  --primitive-paper-surface: #fffdf9;
+  --primitive-paper-elevated: #ece7de;
+  --primitive-day-ink: #171326;
+  --primitive-day-muted: #54506b;
+  --primitive-day-faint: #77728d;
+  --primitive-day-line: #ded8ce;
+  --primitive-day-line-soft: #ece7de;
 
   /* Tokens semánticos · tema oscuro (por defecto) */
   --background: var(--primitive-night);
@@ -79,7 +79,7 @@
   --accent: var(--primitive-indigo);
   --accent-solid: var(--primitive-indigo-solid);
   --accent-hover: var(--primitive-indigo-deep);
-  --accent-ink: #a5b4fc;
+  --accent-ink: #c3baff;
   --accent-sky: var(--primitive-sky);
   --gold: var(--primitive-brass);
   --success: var(--primitive-green);
@@ -88,31 +88,32 @@
   --on-accent: #ffffff;
   --on-success: #04150f;
   --on-danger: #0b0e14;
-  --focus-ring: rgba(99, 102, 241, 0.45);
+  --focus-ring: rgba(139, 123, 255, 0.5);
 
   /* Tintes y sombras */
-  --accent-soft: rgba(99, 102, 241, 0.12);
-  --accent-line: rgba(99, 102, 241, 0.38);
-  --gold-soft: rgba(201, 168, 106, 0.1);
-  --gold-line: rgba(201, 168, 106, 0.4);
-  --success-soft: rgba(16, 185, 129, 0.12);
-  --success-line: rgba(16, 185, 129, 0.4);
-  --warning-soft: rgba(245, 158, 11, 0.12);
-  --warning-line: rgba(245, 158, 11, 0.4);
-  --danger-soft: rgba(248, 113, 113, 0.12);
-  --danger-line: rgba(248, 113, 113, 0.45);
-  --sky-soft: rgba(14, 165, 233, 0.12);
-  --scrim: rgba(11, 14, 20, 0.62);
-  --shadow-rest: 0 8px 28px rgba(0, 0, 0, 0.32);
-  --shadow-lift: 0 12px 34px rgba(0, 0, 0, 0.42);
-  --shadow-brand: 0 6px 24px rgba(99, 102, 241, 0.25);
+  --accent-soft: rgba(139, 123, 255, 0.14);
+  --accent-line: rgba(139, 123, 255, 0.42);
+  --gold-soft: rgba(228, 176, 107, 0.1);
+  --gold-line: rgba(228, 176, 107, 0.4);
+  --success-soft: rgba(53, 211, 154, 0.12);
+  --success-line: rgba(53, 211, 154, 0.4);
+  --warning-soft: rgba(247, 185, 85, 0.12);
+  --warning-line: rgba(247, 185, 85, 0.4);
+  --danger-soft: rgba(255, 111, 125, 0.12);
+  --danger-line: rgba(255, 111, 125, 0.45);
+  --sky-soft: rgba(53, 212, 200, 0.12);
+  --scrim: rgba(8, 10, 22, 0.66);
+  --shadow-rest: 0 8px 30px rgba(0, 0, 0, 0.4);
+  --shadow-lift: 0 16px 44px rgba(0, 0, 0, 0.5);
+  --shadow-brand: 0 8px 30px rgba(109, 92, 246, 0.3);
   --grad-brand: linear-gradient(135deg, var(--accent-solid), var(--accent-hover));
   --grad-hairline: linear-gradient(90deg, transparent, var(--accent), transparent);
 
   /* Tipografía */
-  --font-display: "Oswald", "Arial Narrow", "Impact", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-editorial: "Fraunces", "Iowan Old Style", Georgia, serif;
   --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --text-h1: clamp(2rem, 1.35rem + 3vw, 3.1rem);
+  --text-h1: clamp(2.2rem, 1.4rem + 3.4vw, 3.6rem);
   --text-h2: clamp(1.45rem, 1.1rem + 1.5vw, 2rem);
   --text-h3: clamp(1.12rem, 1rem + 0.55vw, 1.35rem);
   --text-body: 1rem;
@@ -151,30 +152,30 @@
   --text-faint: #5b6b80;
   --border: var(--primitive-day-line);
   --border-soft: var(--primitive-day-line-soft);
-  --accent: #4f46e5;
-  --accent-solid: #4f46e5;
-  --accent-hover: #4338ca;
-  --accent-ink: #4338ca;
-  --accent-sky: #0369a1;
-  --gold: #7d643d;
+  --accent: #6d5cf6;
+  --accent-solid: #6d5cf6;
+  --accent-hover: #5646d6;
+  --accent-ink: #5646d6;
+  --accent-sky: #0e8f88;
+  --gold: #9a6a2f;
   --success: #036e4f;
   --warning: #92400e;
   --danger: #b91c1c;
   --on-accent: #ffffff;
   --on-success: #ffffff;
   --on-danger: #ffffff;
-  --focus-ring: rgba(79, 70, 229, 0.35);
-  --accent-soft: rgba(79, 70, 229, 0.09);
-  --accent-line: rgba(79, 70, 229, 0.4);
-  --gold-soft: rgba(125, 100, 61, 0.1);
-  --gold-line: rgba(125, 100, 61, 0.45);
-  --success-soft: rgba(4, 120, 87, 0.09);
-  --success-line: rgba(4, 120, 87, 0.38);
-  --warning-soft: rgba(146, 64, 14, 0.1);
-  --warning-line: rgba(146, 64, 14, 0.38);
-  --danger-soft: rgba(185, 28, 28, 0.08);
-  --danger-line: rgba(185, 28, 28, 0.38);
-  --sky-soft: rgba(3, 105, 161, 0.09);
+  --focus-ring: rgba(109, 92, 246, 0.35);
+  --accent-soft: rgba(109, 92, 246, 0.09);
+  --accent-line: rgba(109, 92, 246, 0.4);
+  --gold-soft: rgba(154, 106, 47, 0.1);
+  --gold-line: rgba(154, 106, 47, 0.45);
+  --success-soft: rgba(14, 155, 111, 0.09);
+  --success-line: rgba(14, 155, 111, 0.38);
+  --warning-soft: rgba(192, 123, 33, 0.1);
+  --warning-line: rgba(192, 123, 33, 0.38);
+  --danger-soft: rgba(217, 63, 85, 0.08);
+  --danger-line: rgba(217, 63, 85, 0.38);
+  --sky-soft: rgba(14, 143, 136, 0.09);
   --scrim: rgba(15, 23, 42, 0.45);
   --shadow-rest: 0 8px 24px rgba(15, 23, 42, 0.07);
   --shadow-lift: 0 14px 34px rgba(15, 23, 42, 0.12);
@@ -2116,6 +2117,305 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; }
   .sql-hero-datos { gap: var(--space-3); }
 }
 
+/* ==========================================================================
+   Experiencia editorial · scroll-linked 3D
+   ========================================================================== */
+:root {
+  --exp-c1: #0b1026;
+  --exp-c2: #241b4d;
+  --exp-glow: #35d4c8;
+  --exp-f: 1;
+}
+:root[data-theme="light"] {
+  --exp-c1: #eef0ff;
+  --exp-c2: #d9d2ff;
+  --exp-glow: #5f8ff0;
+}
+:root[data-exp="activa"] { background: var(--exp-c1); }
+:root[data-exp="activa"] body { background: transparent; }
+:root[data-exp="activa"] body::before {
+  opacity: 1;
+  background:
+    radial-gradient(72vw 52vw at 10% 6%, color-mix(in srgb, var(--exp-glow) 24%, transparent), transparent 62%),
+    radial-gradient(64vw 54vw at 92% 22%, color-mix(in srgb, var(--exp-c2) 78%, transparent), transparent 68%),
+    linear-gradient(158deg, var(--exp-c1) 0%, color-mix(in srgb, var(--exp-c1) 60%, var(--exp-c2)) 54%, var(--exp-c2) 100%);
+}
+
+.experiencia { position: relative; }
+.exp-scene {
+  position: relative;
+  perspective: 1300px;
+  perspective-origin: 50% 32%;
+  transform-style: preserve-3d;
+}
+.exp-section {
+  position: relative;
+  min-height: 86vh;
+  display: grid;
+  align-content: center;
+  gap: var(--space-5);
+  padding: clamp(3.5rem, 8vw, 7rem) 0;
+  transform-style: preserve-3d;
+}
+.exp-inner {
+  width: 100%;
+  max-width: var(--ancho);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 1.5rem);
+  transform-style: preserve-3d;
+}
+.exp-layer {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transform:
+    translate3d(calc(var(--tx, 0) * 1px), calc(var(--ty, 0) * 1px), calc(var(--tz, 0) * 1px))
+    rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg));
+}
+.exp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font: 600 0.74rem/1 var(--font-display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.exp-eyebrow::before { content: ""; width: 26px; height: 1px; background: currentColor; }
+.exp-titulo {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 6.4vw, 5.6rem);
+  line-height: 0.99;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.exp-titulo-small { font-size: clamp(2rem, 4vw, 3.2rem); }
+.exp-sub {
+  max-width: 56ch;
+  color: var(--text-muted);
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.65;
+}
+.cinetico { perspective: 900px; transform-style: preserve-3d; }
+.k-letra {
+  display: inline-block;
+  transform-origin: 50% 78%;
+  transform-style: preserve-3d;
+  transform:
+    translate3d(calc(var(--kx, 0) * 1px), calc((var(--ky, 0) + var(--kw, 0)) * 1px), calc(var(--kz, 0) * 1px))
+    rotateY(calc(var(--kx, 0) * 0.5deg)) rotateX(calc(var(--ky, 0) * -0.5deg))
+    skewY(calc(var(--kw, 0) * 0.07deg));
+  transition: transform 160ms linear;
+}
+.k-espacio { display: inline-block; width: 0.26em; }
+.exp-hero { min-height: 96vh; }
+.exp-hero .exp-inner { display: grid; gap: var(--space-4); }
+.exp-hero-acciones { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: var(--space-2); }
+.exp-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1rem, 4vw, 3rem);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+.exp-stat { display: grid; gap: 0.15rem; }
+.exp-stat strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+}
+.exp-stat span { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-faint); }
+.exp-pista {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  animation: exp-flotar 2.6s ease-in-out infinite;
+}
+@keyframes exp-flotar { 50% { transform: translate(-50%, 7px); } }
+.exp-orb {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--accent-line);
+  opacity: 0.28;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+.exp-orb-a { width: 34vw; height: 34vw; right: -6vw; top: 8%; }
+.exp-orb-b { width: 22vw; height: 22vw; left: -5vw; bottom: 6%; border-color: var(--gold-line); }
+
+/* Biblioteca 3D */
+.exp-biblioteca { min-height: 130vh; }
+.exp-sticky {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+.exp-biblioteca .exp-sticky { position: sticky; top: 104px; }
+.exp-librera {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2.5rem, 8vw, 6rem);
+  row-gap: clamp(3rem, 6vw, 5rem);
+  justify-items: center;
+  perspective: 1600px;
+  transform-style: preserve-3d;
+}
+.libro {
+  --grosor: 22px;
+  --ang: -180deg;
+  position: relative;
+  width: min(100%, 240px);
+  aspect-ratio: 3 / 4;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  transform:
+    translate3d(calc(var(--bx, 0) * var(--exp-f) * 1px), calc(var(--by, 0) * var(--exp-f) * 1px), calc(var(--bz, 0) * var(--exp-f) * 1px))
+    rotateY(calc(var(--bry, 0) * 1deg)) rotateZ(calc(var(--brz, 0) * 1deg));
+  will-change: transform;
+  outline-offset: 8px;
+}
+.libro-cuerpo { position: absolute; inset: 0; transform-style: preserve-3d; }
+.hoja {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: translateZ(0) rotateY(calc(var(--f, 0) * var(--ang)));
+  transition: transform 850ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hoja[data-i="0"] { --f: var(--f1, 0); transform: translateZ(calc(var(--grosor) / 2)) rotateY(calc(var(--f) * var(--ang))); }
+.hoja[data-i="1"] { --f: var(--f2, 0); }
+.hoja[data-i="2"] { --f: var(--f3, 0); }
+.cara {
+  position: absolute;
+  inset: 0;
+  padding: 1.1rem;
+  border-radius: 3px 11px 11px 3px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  box-shadow: inset 3px 0 8px rgba(0, 0, 0, 0.16), 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+.cara.dorso { transform: rotateY(180deg); }
+.libro-titulo {
+  font-family: var(--font-editorial);
+  font-size: 1.28rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-wrap: balance;
+}
+.libro-kicker {
+  font: 600 0.62rem/1.3 var(--font-display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.libro-cara-tapa { background: linear-gradient(145deg, color-mix(in srgb, var(--libro-color) 82%, #fff 18%), var(--libro-color)); color: #fff; }
+.libro-cara-tapa::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 2px 8px 8px 2px;
+  pointer-events: none;
+}
+.libro-cara-tapa-dorso, .libro-cara-pagina {
+  background: linear-gradient(100deg, #f1ebdf, #fffdf7 18%, #faf6ed);
+  color: #2a2440;
+}
+.libro-cara-pagina h4 { font-family: var(--font-editorial); font-size: 1.05rem; line-height: 1.1; margin-bottom: 0.5rem; }
+.libro-cara-pagina ul { display: grid; gap: 0.3rem; }
+.libro-cara-pagina li { padding-left: 0.8rem; position: relative; }
+.libro-cara-pagina li::before { content: "·"; position: absolute; left: 0; color: var(--libro-color); font-weight: 800; }
+.libro-cara-pagina .btn { width: 100%; justify-content: center; font-size: 0.68rem; min-height: 30px; padding: 0.25rem 0.5rem; }
+.libro-lomo {
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: calc(var(--grosor) / 2);
+  transform: rotateY(-90deg) translateZ(calc(var(--grosor) / 4));
+  background: color-mix(in srgb, var(--libro-color) 65%, #000 35%);
+  border-radius: 3px;
+}
+.libro-sombra {
+  position: absolute;
+  left: 4%; right: -6%; bottom: -20px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  filter: blur(14px);
+  transform: translateZ(-60px);
+  pointer-events: none;
+}
+.libro-pista { margin-top: 0.6rem; text-align: center; font-size: 0.68rem; color: var(--text-faint); }
+.libro-pista kbd {
+  font: 600 0.66rem var(--font-display);
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+
+/* Secciones de contenido con profundidad */
+.exp-metodo-grid, .exp-cards { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.exp-tarjeta {
+  padding: clamp(1.1rem, 2.5vw, 1.6rem);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: linear-gradient(160deg, var(--surface-elevated), var(--surface));
+  box-shadow: var(--shadow-rest);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transform:
+    translate3d(calc(var(--tx, 0) * 1px), calc(var(--ty, 0) * 1px), calc(var(--tz, 0) * 1px))
+    rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg));
+}
+.exp-tarjeta-num { font: 600 0.7rem var(--font-display); color: var(--gold); letter-spacing: 0.15em; }
+.exp-tarjeta h3 { font-family: var(--font-editorial); font-size: 1.5rem; line-height: 1.1; margin: 0.4rem 0 0.6rem; }
+.exp-tarjeta p { color: var(--text-muted); font-size: var(--text-small); }
+.exp-tarjeta .btn { margin-top: 1rem; }
+.exp-cabecera { display: grid; gap: 0.7rem; margin-bottom: var(--space-5); }
+.exp-linea { width: min(100%, 620px); height: 1px; background: linear-gradient(90deg, var(--accent), transparent); margin-top: var(--space-4); }
+.exp-banner { max-width: 720px; }
+
+/* Ajustes móviles: efectos reducidos pero presentes */
+@media (max-width: 900px) {
+  .exp-biblioteca { min-height: 0; }
+  .exp-biblioteca .exp-sticky { position: static; grid-template-columns: 1fr; }
+  .exp-hero { min-height: 90vh; }
+}
+@media (max-width: 620px) {
+  :root { --exp-f: 0.55; }
+  .exp-section { min-height: 0; padding: 3.25rem 0; }
+  .exp-librera { grid-template-columns: 1fr; gap: 2.6rem; }
+  .libro { width: min(72vw, 250px); }
+  .exp-titulo { font-size: clamp(2.3rem, 11vw, 3.4rem); }
+  .exp-orb-a, .exp-orb-b { display: none; }
+  .exp-pista { position: static; transform: none; animation: none; margin-top: 1rem; }
+  .exp-stats { gap: 1.1rem 1.8rem; }
+}
+
+/* Movimiento reducido: todo queda legible y estático */
+@media (prefers-reduced-motion: reduce) {
+  .exp-layer, .exp-tarjeta, .libro, .hoja, .k-letra { transform: none !important; transition: none !important; }
+  .hoja[data-i="1"], .hoja[data-i="2"] { display: none; }
+  .k-letra { display: inline; }
+  .exp-pista { animation: none; }
+}
+
 /* --------------------------------------------------------------------------
    Redes y Comunicaciones · multiple choice y completar
    -------------------------------------------------------------------------- */
@@ -2723,12 +3023,16 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; }
     state.tema = siguiente;
     safeSet(K.tema, siguiente, true);
     aplicarTema();
+    experiencia3D.sincronizarTema();
     const etiquetas = { auto: 'automático (según el sistema)', claro: 'claro', oscuro: 'oscuro' };
     toast(`Tema ${etiquetas[siguiente]}.`, 'ok');
   }
 
   mqOscuro.addEventListener?.('change', () => {
-    if (state.tema === 'auto') aplicarTema();
+    if (state.tema === 'auto') {
+      aplicarTema();
+      experiencia3D.sincronizarTema();
+    }
   });
 
 
@@ -7520,6 +7824,9 @@ d) Trabajar en una sola rama para siempre
     }
 
     if (state.pantalla === 'estudiar') actualizarResumenConfig();
+
+    if (state.pantalla === 'inicio') experiencia3D.iniciar();
+    else experiencia3D.detener();
   }
 
   function actualizarNav() {
@@ -7589,6 +7896,83 @@ d) Trabajar en una sola rama para siempre
      9. Vista: inicio
      ======================================================================== */
 
+  const LIBROS_EXPERIENCIA = [
+    {
+      id: 'ing', color: '#6d5cf6', nav: 'estudiar',
+      titulo: 'Ingeniería\nde Software', kicker: 'Banco · 50 preguntas',
+      capitulos: ['Agilidad y entornos', 'Requisitos y modelos', 'Calidad del software'],
+      cta: 'Abrir banco',
+      nota: 'Práctica, examen modelo y repaso de errores con explicaciones.'
+    },
+    {
+      id: 'redes', color: '#1aa7a0', nav: 'redes',
+      titulo: 'Redes y\nComunicaciones', kicker: '45 MC + 45 para completar',
+      capitulos: ['Capa física y enlace', 'IPv4, ICMP y subnetting', 'Transporte y diagnóstico'],
+      cta: 'Entrar a Redes',
+      nota: 'Respondé opciones o completá los espacios con tus palabras.'
+    },
+    {
+      id: 'sql', color: '#d8994d', nav: 'sql',
+      titulo: 'Base de\nDatos', kicker: 'SQL Server · VENTAS',
+      capitulos: ['Consultas básicas', 'JOIN y subconsultas', 'Agregaciones y filtros'],
+      cta: 'Laboratorio SQL',
+      nota: '23 ejercicios corregidos sobre una base real de ventas.'
+    },
+    {
+      id: 'tp7', color: '#c45b8f', nav: 'tp7',
+      titulo: 'TP7\nJardinería', kicker: '23 retos guiados',
+      capitulos: ['MySQL y esquema', 'Exists y correlación', 'Agregaciones con IVA'],
+      cta: 'Abrir TP7',
+      nota: 'Guías paso a paso, pistas y corrección inmediata.'
+    }
+  ];
+
+  function htmlLibro(libro) {
+    const titulo = libro.titulo.split('\n').map(escapeHtml).join('<br>');
+    const capitulos = libro.capitulos.map((c) => `<li>${escapeHtml(c)}</li>`).join('');
+    return `
+      <div class="libro-wrap">
+        <article class="libro" data-libro style="--libro-color: ${libro.color};" tabindex="0" role="button" aria-label="Girar las páginas de ${escapeHtml(libro.titulo.replace(/\n/g, ' '))}">
+          <div class="libro-cuerpo">
+            <div class="libro-lomo" aria-hidden="true"></div>
+            <div class="hoja" data-i="0">
+              <div class="cara frente libro-cara-tapa">
+                <span class="libro-kicker">${escapeHtml(libro.kicker)}</span>
+                <span class="libro-titulo">${titulo}</span>
+                <span class="libro-kicker">Mesa de estudio · Vol. 01</span>
+              </div>
+              <div class="cara dorso libro-cara-pagina">
+                <div><h4>Índice</h4><ul>${capitulos}</ul></div>
+                <button type="button" class="btn btn-primario" data-nav="${escapeHtml(libro.nav)}">${escapeHtml(libro.cta)} →</button>
+              </div>
+            </div>
+            <div class="hoja" data-i="1">
+              <div class="cara frente libro-cara-pagina">
+                <div><h4>Cómo se estudia</h4><p>${escapeHtml(libro.nota)}</p></div>
+                <span class="libro-kicker">1 · Método</span>
+              </div>
+              <div class="cara dorso libro-cara-pagina">
+                <div><h4>Rutina sugerida</h4><ul><li>Leé el enunciado completo.</li><li>Probá sin mirar la clave.</li><li>Revisá la justificación.</li></ul></div>
+                <span class="libro-kicker">2 · Repaso</span>
+              </div>
+            </div>
+            <div class="hoja" data-i="2">
+              <div class="cara frente libro-cara-pagina">
+                <div><h4>Registro</h4><p>Cada intento queda guardado en este navegador. Los errores vuelven a aparecer en el repaso.</p></div>
+                <span class="libro-kicker">3 · Progreso</span>
+              </div>
+              <div class="cara dorso libro-cara-pagina">
+                <div><h4>${escapeHtml(libro.titulo.replace(/\n/g, ' '))}</h4><p>Todo el contenido en un mismo lugar. Seguí girando las páginas o abrí la materia.</p></div>
+                <button type="button" class="btn" data-nav="${escapeHtml(libro.nav)}">${escapeHtml(libro.cta)} →</button>
+              </div>
+            </div>
+          </div>
+          <div class="libro-sombra" aria-hidden="true"></div>
+        </article>
+        <p class="libro-pista">Tocá para pasar página · <kbd>↵</kbd> con el teclado</p>
+      </div>`;
+  }
+
   function vistaInicio() {
     const totalPreguntas = state.bancos.reduce((acc, b) => acc + b.preguntas.length, 0);
     const prom = promedioHistorial();
@@ -7596,13 +7980,13 @@ d) Trabajar en una sola rama para siempre
     const ultimo = state.ultimoResultado;
 
     const avisoAlmacenamiento = !almacenamientoOK ? `
-      <div class="alerta alerta-warn mb-4" role="alert">
+      <div class="alerta alerta-warn mb-4 exp-banner" role="alert">
         <span class="alerta-icono" aria-hidden="true">!</span>
         <div><strong>El almacenamiento local está bloqueado.</strong> Podés estudiar igual, pero los bancos, el historial y las sesiones no se van a guardar al cerrar la pestaña.</div>
       </div>` : '';
 
     const bannerSesion = sesion ? `
-      <div class="alerta alerta-info mb-4">
+      <div class="alerta alerta-info mb-4 exp-banner">
         <span class="alerta-icono" aria-hidden="true">⏸</span>
         <div>
           <strong>Tenés una sesión sin terminar.</strong>
@@ -7615,7 +7999,7 @@ d) Trabajar en una sola rama para siempre
       </div>` : '';
 
     const bannerUltimo = ultimo ? `
-      <div class="alerta alerta-info mb-4">
+      <div class="alerta alerta-info mb-4 exp-banner">
         <span class="alerta-icono" aria-hidden="true">◎</span>
         <div>
           <strong>Último resultado: ${Number(ultimo.porcentaje) || 0}%</strong>
@@ -7635,103 +8019,157 @@ d) Trabajar en una sola rama para siempre
          </div>`;
 
     return `
-      <section class="pantalla" aria-labelledby="titulo-pantalla">
+      <section class="pantalla experiencia" aria-labelledby="titulo-pantalla">
         <h1 class="sr-only" id="titulo-pantalla" tabindex="-1">Inicio</h1>
-        ${avisoAlmacenamiento}
-        ${bannerSesion}
-        ${bannerUltimo}
+        <div class="exp-banner">${avisoAlmacenamiento}${bannerSesion}${bannerUltimo}</div>
 
-        <div class="hero">
-          <p class="eyebrow">Mesa de estudio · examen modelo</p>
-          <h2 class="hero-titulo">Cargá tus preguntas.<br><em>Medí lo que sabés.</em></h2>
-          <p class="hero-sub">Practicá con feedback inmediato, rendí un examen con temporizador y revisá tus errores. Todo queda guardado en este navegador.</p>
-          <div class="hero-acciones">
-            <button type="button" class="btn btn-primario" data-accion="ejemplo">Probar con el ejemplo</button>
-            <button type="button" class="btn" data-nav="estudiar">Estudiar ahora</button>
-            <button type="button" class="btn" data-nav="actividades">Actividades interactivas</button>
-            <button type="button" class="btn" data-nav="sql">Base de Datos</button>
-          </div>
-          <div class="hero-datos">
-            <div class="hero-dato"><strong>${state.bancos.length}</strong><span>Bancos</span></div>
-            <div class="hero-dato"><strong>${totalPreguntas}</strong><span>Preguntas</span></div>
-            <div class="hero-dato"><strong>${state.historial.length}</strong><span>Intentos</span></div>
-            <div class="hero-dato"><strong>${prom == null ? '—' : `${prom}%`}</strong><span>Promedio</span></div>
-          </div>
+        <div class="exp-scene" data-escena>
+
+          <section class="exp-section exp-hero" data-paleta="0">
+            <div class="exp-orb exp-orb-a exp-layer" data-x="-90" data-y="30" data-z="-220" data-rx="6" data-ry="-10" aria-hidden="true"></div>
+            <div class="exp-orb exp-orb-b exp-layer" data-x="70" data-y="-40" data-z="-120" data-rx="-8" data-ry="8" aria-hidden="true"></div>
+            <div class="exp-inner">
+              <div class="exp-layer" data-x="34" data-y="-26" data-z="70" data-ry="-3">
+                <p class="exp-eyebrow">Mesa de estudio · edición interactiva</p>
+                <h2 class="exp-titulo cinetico" data-kinetic>Aprender es abrir mundos</h2>
+                <p class="exp-sub">Cargá tus preguntas, practicá con feedback inmediato y rendí exámenes modelo. Todo se guarda en este navegador y cada sección responde a tu scroll.</p>
+                <div class="exp-hero-acciones">
+                  <button type="button" class="btn btn-primario" data-accion="ejemplo">Probar con el ejemplo</button>
+                  <button type="button" class="btn" data-nav="estudiar">Estudiar ahora</button>
+                  <button type="button" class="btn" data-nav="redes">Explorar Redes</button>
+                  <button type="button" class="btn" data-nav="actividades">Actividades interactivas</button>
+                </div>
+                <div class="exp-stats">
+                  <div class="exp-stat"><strong>${state.bancos.length}</strong><span>Bancos</span></div>
+                  <div class="exp-stat"><strong>${totalPreguntas}</strong><span>Preguntas</span></div>
+                  <div class="exp-stat"><strong>${state.historial.length}</strong><span>Intentos</span></div>
+                  <div class="exp-stat"><strong>${prom == null ? '—' : `${prom}%`}</strong><span>Promedio</span></div>
+                </div>
+                <div class="exp-linea"></div>
+              </div>
+            </div>
+            <div class="exp-pista">Deslizá para explorar ↓</div>
+          </section>
+
+          <section class="exp-section exp-biblioteca" data-paleta="1">
+            <div class="exp-inner exp-sticky">
+              <div class="exp-layer" data-x="-38" data-y="18" data-z="55" data-rx="3" data-ry="-5">
+                <p class="exp-eyebrow">La biblioteca</p>
+                <h2 class="exp-titulo exp-titulo-small cinetico" data-kinetic>Cuatro materias, un escritorio</h2>
+                <p class="exp-sub">Cada libro guarda sus capítulos. Pasá las páginas con el scroll, el mouse o un toque y abrí la materia cuando quieras.</p>
+              </div>
+              <div class="exp-librera" data-librera>
+                ${LIBROS_EXPERIENCIA.map(htmlLibro).join('')}
+              </div>
+            </div>
+          </section>
+
+          <section class="exp-section exp-metodo" data-paleta="2">
+            <div class="exp-inner">
+              <div class="exp-cabecera exp-layer" data-x="20" data-y="-18" data-z="45" data-ry="-2">
+                <p class="exp-eyebrow">El método</p>
+                <h2 class="exp-titulo exp-titulo-small cinetico" data-kinetic>Tres formas de dominar un tema</h2>
+                <p class="exp-sub">Elegí el ritmo: responder, rendir o repasar. Los tres caminos usan el mismo banco de preguntas.</p>
+              </div>
+              <div class="exp-metodo-grid">
+                <article class="exp-tarjeta exp-layer" data-x="-46" data-y="24" data-z="90" data-rx="5" data-ry="-7">
+                  <span class="exp-tarjeta-num">01 / Práctica</span>
+                  <h3>Aprender al instante</h3>
+                  <p>Feedback inmediato, explicación y opción de reintentar. Sin reloj, sin presión.</p>
+                  <button type="button" class="btn" data-nav="estudiar">Empezar práctica →</button>
+                </article>
+                <article class="exp-tarjeta exp-layer" data-x="0" data-y="0" data-z="130" data-rx="-3" data-ry="0">
+                  <span class="exp-tarjeta-num">02 / Examen</span>
+                  <h3>Medir lo que sabés</h3>
+                  <p>Temporizador, navegación libre, marcas para revisar y resultados al entregar.</p>
+                  <button type="button" class="btn" data-nav="estudiar">Armar examen →</button>
+                </article>
+                <article class="exp-tarjeta exp-layer" data-x="46" data-y="24" data-z="90" data-rx="5" data-ry="7">
+                  <span class="exp-tarjeta-num">03 / Repaso</span>
+                  <h3>Volver a lo difícil</h3>
+                  <p>Solo las preguntas que fallaste o marcaste como difíciles. Repetir también es aprender.</p>
+                  <button type="button" class="btn" data-nav="redes">Probar Completar →</button>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="exp-section exp-actividades" data-paleta="3">
+            <div class="exp-inner">
+              <div class="exp-cabecera exp-layer" data-x="-24" data-y="16" data-z="50" data-ry="4">
+                <p class="exp-eyebrow">Práctica activa</p>
+                <h2 class="exp-titulo exp-titulo-small cinetico" data-kinetic>Actividades interactivas</h2>
+                <button type="button" class="btn btn-fantasma btn-chico" data-nav="actividades">Ver todas →</button>
+              </div>
+              <div class="exp-cards">
+                ${htmlActividadMini('calidad', '✎', 'Completar calidad', 'Escribí a qué factor ISO 9126 corresponde cada definición o ejemplo.')}
+                ${htmlActividadMini('relacionar', '⇄', 'Relacionar conceptos', 'Uní factores, fases y modelos con sus definiciones.')}
+                ${htmlActividadMini('ordenar', '↕', 'Ordenar fases', 'Reconstruí el SDLC y las fases de requerimientos.')}
+              </div>
+            </div>
+          </section>
+
+          <section class="exp-section exp-datos" data-paleta="4">
+            <div class="exp-inner">
+              <div class="exp-cabecera exp-layer" data-x="28" data-y="-14" data-z="60" data-ry="-4">
+                <p class="exp-eyebrow">Laboratorios</p>
+                <h2 class="exp-titulo exp-titulo-small cinetico" data-kinetic>Base de Datos y TP7</h2>
+                <button type="button" class="btn btn-fantasma btn-chico" data-nav="sql">Abrir laboratorio →</button>
+              </div>
+              <div class="exp-cards">
+                <div class="exp-layer" data-x="-32" data-y="18" data-z="70" data-rx="4" data-ry="-5">${htmlSqlMini()}</div>
+                <div class="exp-layer" data-x="32" data-y="18" data-z="70" data-rx="4" data-ry="5">${htmlTp7Mini()}</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="exp-section exp-cargar" data-paleta="5">
+            <div class="exp-inner">
+              <div class="exp-cabecera exp-layer" data-x="-18" data-y="12" data-z="45" data-ry="3">
+                <p class="exp-eyebrow">Traé tus preguntas</p>
+                <h2 class="exp-titulo exp-titulo-small cinetico" data-kinetic>Markdown o JSON, listo para estudiar</h2>
+                <p class="seccion-sub">Se validan antes de guardarse.</p>
+              </div>
+              <div class="exp-cards">
+                <article class="tarjeta tarjeta-destacada exp-layer" data-x="-38" data-y="20" data-z="80" data-rx="5" data-ry="-6">
+                  <div class="tarjeta-cabecera"><h3 class="tarjeta-titulo">Subir archivo</h3><span class="tarjeta-icono" aria-hidden="true">⇪</span></div>
+                  <div class="dropzone" id="dropzone">
+                    <span class="dropzone-icono" aria-hidden="true">⇪</span>
+                    <p>Arrastrá tu archivo acá</p>
+                    <button type="button" class="btn btn-chico" data-accion="archivo">Elegir archivo</button>
+                    <p class="texto-xs">.md · .markdown · .txt · .json</p>
+                    <input type="file" id="input-archivo" accept=".md,.markdown,.txt,.json,text/markdown,application/json" hidden>
+                  </div>
+                </article>
+                <article class="tarjeta tarjeta-destacada exp-layer" data-x="0" data-y="0" data-z="110" data-rx="-3">
+                  <div class="tarjeta-cabecera"><h3 class="tarjeta-titulo">Pegar texto</h3><span class="tarjeta-icono" aria-hidden="true">⌨</span></div>
+                  <div class="campo">
+                    <label for="texto-pegar">Preguntas en Markdown o JSON</label>
+                    <textarea id="texto-pegar" rows="6" placeholder="## BLOQUE 1 – Tema&#10;&#10;### Pregunta 1&#10;Enunciado...&#10;&#10;a) Opción A&#10;b) Opción B"></textarea>
+                  </div>
+                  <button type="button" class="btn btn-bloque mt-3" data-accion="pegar">Validar y cargar</button>
+                </article>
+                <article class="tarjeta tarjeta-destacada exp-layer" data-x="38" data-y="20" data-z="80" data-rx="5" data-ry="6">
+                  <div class="tarjeta-cabecera"><h3 class="tarjeta-titulo">Banco de ejemplo</h3><span class="tarjeta-icono" aria-hidden="true">✦</span></div>
+                  <p class="tarjeta-texto">Cinco preguntas de Ingeniería de Software con bloques, clave y explicaciones.</p>
+                  <button type="button" class="btn btn-bloque mt-4" data-accion="ejemplo">Cargar ejemplo</button>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="exp-section exp-bancos" data-paleta="0">
+            <div class="exp-inner">
+              <div class="exp-cabecera exp-layer" data-x="22" data-y="-16" data-z="50" data-ry="-3">
+                <p class="exp-eyebrow">Tu colección</p>
+                <h2 class="exp-titulo exp-titulo-small cinetico" data-kinetic>Tus bancos</h2>
+                ${state.bancos.length ? '<button type="button" class="btn btn-fantasma btn-chico" data-nav="bancos">Gestionar →</button>' : ''}
+              </div>
+              <div class="exp-layer" data-x="-20" data-y="14" data-z="55" data-rx="3">${listaBancos}</div>
+            </div>
+          </section>
+
         </div>
-
-        <section class="seccion" aria-labelledby="titulo-actividades-inicio">
-          <div class="seccion-cabecera">
-            <h2 class="seccion-titulo" id="titulo-actividades-inicio">Actividades interactivas</h2>
-            <button type="button" class="btn btn-fantasma btn-chico" data-nav="actividades">Ver todas</button>
-          </div>
-          <div class="grid grid-3">
-            ${htmlActividadMini('calidad', '✎', 'Completar calidad', 'Escribí a qué factor ISO 9126 corresponde cada definición o ejemplo.')}
-            ${htmlActividadMini('relacionar', '⇄', 'Relacionar conceptos', 'Uní factores, fases y modelos con sus definiciones.')}
-            ${htmlActividadMini('ordenar', '↕', 'Ordenar fases', 'Reconstruí el SDLC y las fases de requerimientos.')}
-          </div>
-        </section>
-
-        <section class="seccion" aria-labelledby="titulo-sql-inicio">
-          <div class="seccion-cabecera">
-            <h2 class="seccion-titulo" id="titulo-sql-inicio">Base de Datos</h2>
-            <button type="button" class="btn btn-fantasma btn-chico" data-nav="sql">Abrir laboratorio</button>
-          </div>
-          <div class="sql-inicio">
-            ${htmlSqlMini()}
-            ${htmlTp7Mini()}
-          </div>
-        </section>
-
-        <section class="seccion" aria-labelledby="titulo-cargar">
-          <div class="seccion-cabecera">
-            <h2 class="seccion-titulo" id="titulo-cargar">Cargar preguntas</h2>
-            <p class="seccion-sub">Markdown o JSON · se valida antes de guardar</p>
-          </div>
-          <div class="grid grid-3">
-            <article class="tarjeta tarjeta-destacada">
-              <div class="tarjeta-cabecera">
-                <h3 class="tarjeta-titulo">Subir archivo</h3>
-                <span class="tarjeta-icono" aria-hidden="true">⇪</span>
-              </div>
-              <div class="dropzone" id="dropzone">
-                <span class="dropzone-icono" aria-hidden="true">⇪</span>
-                <p>Arrastrá tu archivo acá</p>
-                <button type="button" class="btn btn-chico" data-accion="archivo">Elegir archivo</button>
-                <p class="texto-xs">.md · .markdown · .txt · .json</p>
-                <input type="file" id="input-archivo" accept=".md,.markdown,.txt,.json,text/markdown,application/json" hidden>
-              </div>
-            </article>
-
-            <article class="tarjeta tarjeta-destacada">
-              <div class="tarjeta-cabecera">
-                <h3 class="tarjeta-titulo">Pegar texto</h3>
-                <span class="tarjeta-icono" aria-hidden="true">⌨</span>
-              </div>
-              <div class="campo">
-                <label for="texto-pegar">Preguntas en Markdown o JSON</label>
-                <textarea id="texto-pegar" rows="6" placeholder="## BLOQUE 1 – Tema&#10;&#10;### Pregunta 1&#10;Enunciado...&#10;&#10;a) Opción A&#10;b) Opción B"></textarea>
-              </div>
-              <button type="button" class="btn btn-bloque mt-3" data-accion="pegar">Validar y cargar</button>
-            </article>
-
-            <article class="tarjeta tarjeta-destacada">
-              <div class="tarjeta-cabecera">
-                <h3 class="tarjeta-titulo">Banco de ejemplo</h3>
-                <span class="tarjeta-icono" aria-hidden="true">✦</span>
-              </div>
-              <p class="tarjeta-texto">Cinco preguntas de Ingeniería de Software con bloques, clave y explicaciones. Ideal para ver cómo funciona todo en diez segundos.</p>
-              <button type="button" class="btn btn-bloque mt-4" data-accion="ejemplo">Cargar ejemplo</button>
-            </article>
-          </div>
-        </section>
-
-        <section class="seccion" aria-labelledby="titulo-tus-bancos">
-          <div class="seccion-cabecera">
-            <h2 class="seccion-titulo" id="titulo-tus-bancos">Tus bancos</h2>
-            ${state.bancos.length ? '<button type="button" class="btn btn-fantasma btn-chico" data-nav="bancos">Gestionar</button>' : ''}
-          </div>
-          ${listaBancos}
-        </section>
       </section>`;
   }
 
@@ -12507,6 +12945,296 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
       manejarOpcion(tecla.toLowerCase().charCodeAt(0) - 97);
     }
   });
+
+  /* ========================================================================
+     24b. Experiencia 3D · scroll-linked (sin librerías externas)
+     ======================================================================== */
+
+  const experiencia3D = (function () {
+    const PALETAS_OSCURAS = [
+      ['#0b1026', '#241b4d', '#35d4c8'],
+      ['#1b1030', '#4a1d5c', '#ff7a9c'],
+      ['#062b31', '#124f5c', '#7fe0b4'],
+      ['#2a1808', '#5d3413', '#f7b955'],
+      ['#0c1728', '#1c3554', '#7ba7ff'],
+      ['#1d1030', '#3a235c', '#e4b06b']
+    ];
+    const PALETAS_CLARAS = [
+      ['#eef0ff', '#d9d2ff', '#5f8ff0'],
+      ['#f7ebf3', '#e9d2e8', '#c0609a'],
+      ['#eaf6f2', '#cfe9e2', '#3fa98c'],
+      ['#fbf1e2', '#f0dcc0', '#cf8b35'],
+      ['#ecf2fb', '#d5e3f4', '#5b83c7'],
+      ['#f3edf8', '#e3d7f0', '#a270c4']
+    ];
+
+    const root = document.documentElement;
+    let activa = false;
+    let raf = 0;
+    let secciones = [];
+    let capasPorSeccion = new Map();
+    let libros = [];
+    let titulos = [];
+    let observer = null;
+    let factor = 1;
+
+    function clamp(n, min, max) { return Math.min(max, Math.max(min, n)); }
+
+    function rgb(hex) {
+      const h = String(hex).replace('#', '');
+      const v = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
+      return [parseInt(v.slice(0, 2), 16), parseInt(v.slice(2, 4), 16), parseInt(v.slice(4, 6), 16)];
+    }
+
+    function mezclar(a, b, t) {
+      const x = rgb(a);
+      const y = rgb(b);
+      const c = x.map((n, i) => Math.round(n + (y[i] - n) * t));
+      return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+    }
+
+    function paletasActuales() {
+      return root.dataset.theme === 'light' ? PALETAS_CLARAS : PALETAS_OSCURAS;
+    }
+
+    function reducido() {
+      return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    function prepararTitulo(el) {
+      if (el._kin) return el._kin;
+      const texto = String(el.textContent || '').replace(/\s+/g, ' ').trim();
+      el.setAttribute('aria-label', texto);
+      el.innerHTML = [...texto].map((caracter, i) => caracter === ' '
+        ? '<span class="k-espacio" aria-hidden="true"> </span>'
+        : `<span class="k-letra" aria-hidden="true">${escapeHtml(caracter)}</span>`).join('');
+      const kin = {
+        el,
+        letras: Array.from(el.querySelectorAll('.k-letra')),
+        px: 0,
+        py: 0,
+        impulso: 0
+      };
+      el._kin = kin;
+      el.addEventListener('pointermove', (evento) => {
+        if (evento.pointerType === 'touch') return;
+        const r = el.getBoundingClientRect();
+        kin.px = clamp(((evento.clientX - r.left) / r.width - 0.5) * 2, -1, 1);
+        kin.py = clamp(((evento.clientY - r.top) / r.height - 0.5) * 2, -1, 1);
+        solicitar();
+      });
+      el.addEventListener('pointerleave', () => { kin.px = 0; kin.py = 0; solicitar(); });
+      el.addEventListener('pointerdown', (evento) => {
+        if (evento.pointerType === 'touch') kin.impulso = 1;
+        solicitar();
+      });
+      return kin;
+    }
+
+    function girarLibro(libro, pasos, manual) {
+      if (manual) libro._exp.manual = true;
+      libro._exp.pasos = pasos;
+      libro.style.setProperty('--ang', manual ? '-178deg' : '-106deg');
+      for (let i = 1; i <= 3; i += 1) {
+        libro.style.setProperty(`--f${i}`, pasos >= i ? '1' : '0');
+      }
+    }
+
+    function prepararLibro(libro) {
+      if (libro._exp) return;
+      libro._exp = { manual: false, pasos: 0 };
+      const avanzar = () => girarLibro(libro, (libro._exp.pasos + 1) % 4, true);
+      libro.addEventListener('click', (evento) => {
+        if (evento.target.closest('button, a')) return;
+        avanzar();
+      });
+      libro.addEventListener('keydown', (evento) => {
+        if (evento.key === 'Enter' || evento.key === ' ') {
+          evento.preventDefault();
+          avanzar();
+        }
+      });
+      libro.addEventListener('pointerenter', (evento) => {
+        if (evento.pointerType === 'mouse' && !libro._exp.manual) girarLibro(libro, 1, false);
+      });
+      libro.addEventListener('pointerleave', (evento) => {
+        if (evento.pointerType === 'mouse' && !libro._exp.manual) girarLibro(libro, 0, false);
+      });
+    }
+
+    function medir() {
+      secciones = Array.from(document.querySelectorAll('.exp-section'));
+      capasPorSeccion = new Map();
+      secciones.forEach((sec) => {
+        const capas = Array.from(sec.querySelectorAll('.exp-layer')).map((el) => ({
+          el,
+          x: Number(el.dataset.x || 0),
+          y: Number(el.dataset.y || 0),
+          z: Number(el.dataset.z || 0),
+          rx: Number(el.dataset.rx || 0),
+          ry: Number(el.dataset.ry || 0)
+        }));
+        capasPorSeccion.set(sec, capas);
+      });
+      libros = Array.from(document.querySelectorAll('[data-libro]'));
+      libros.forEach(prepararLibro);
+      titulos = Array.from(document.querySelectorAll('[data-kinetic]')).map(prepararTitulo);
+      actualizarFactor();
+    }
+
+    function actualizarFactor() {
+      factor = window.matchMedia && window.matchMedia('(max-width: 620px)').matches ? 0.55 : 1;
+      root.style.setProperty('--exp-f', String(factor));
+    }
+
+    function observar() {
+      if (!('IntersectionObserver' in window)) return;
+      observer = new IntersectionObserver((entradas) => {
+        entradas.forEach((entrada) => {
+          entrada.target.dataset.visible = entrada.isIntersecting ? '1' : '0';
+        });
+      }, { rootMargin: '35% 0px 35% 0px' });
+      secciones.forEach((sec) => observer.observe(sec));
+    }
+
+    function animarCapas(sec, p) {
+      const t = (p - 0.5) * 2;
+      (capasPorSeccion.get(sec) || []).forEach((capa) => {
+        const el = capa.el;
+        el.style.setProperty('--tx', (capa.x * t * factor).toFixed(1));
+        el.style.setProperty('--ty', (capa.y * (1 - p) * 1.5 * factor).toFixed(1));
+        el.style.setProperty('--tz', (capa.z * (1 - Math.abs(t)) * factor).toFixed(1));
+        el.style.setProperty('--rx', (capa.rx * t).toFixed(2));
+        el.style.setProperty('--ry', (capa.ry * t).toFixed(2));
+      });
+    }
+
+    function animarLibros(p) {
+      libros.forEach((libro, i) => {
+        const s = clamp((p - i * 0.07) / 0.8, 0, 1);
+        const lado = i % 2 === 0 ? -1 : 1;
+        libro.style.setProperty('--bx', (lado * 78 * (1 - s) * factor).toFixed(1));
+        libro.style.setProperty('--by', ((i < 2 ? 95 : -75) * (1 - s) * factor).toFixed(1));
+        libro.style.setProperty('--bz', ((-240 * (1 - s) + 35 * s) * factor).toFixed(1));
+        libro.style.setProperty('--bry', (lado * 26 * (1 - s) - lado * 5 * s).toFixed(2));
+        libro.style.setProperty('--brz', (lado * 7 * (1 - s)).toFixed(2));
+        if (!libro._exp.manual) {
+          const pasos = s < 0.18 ? 0 : s < 0.45 ? 1 : s < 0.72 ? 2 : 3;
+          girarLibro(libro, pasos, false);
+        }
+      });
+    }
+
+    function animarTitulos(vh) {
+      titulos.forEach((kin) => {
+        const r = kin.el.getBoundingClientRect();
+        if (r.bottom < -120 || r.top > vh + 120) return;
+        const progreso = clamp((vh - r.top) / (vh + r.height), 0, 1);
+        kin.impulso *= 0.94;
+        kin.letras.forEach((letra, i) => {
+          const fase = progreso * Math.PI * 2 - i * 0.34 + kin.impulso * 2.4;
+          const wave = Math.sin(fase) * 7 * factor;
+          letra.style.setProperty('--kw', wave.toFixed(2));
+          letra.style.setProperty('--kx', (kin.px * (11 + (i % 4) * 3) * factor).toFixed(2));
+          letra.style.setProperty('--ky', (kin.py * 9 * factor).toFixed(2));
+          letra.style.setProperty('--kz', (Math.abs(wave) * 0.9).toFixed(2));
+        });
+      });
+    }
+
+    function aplicarPaleta(indice, p) {
+      const lista = paletasActuales();
+      const actual = lista[indice % lista.length];
+      const siguiente = lista[(indice + 1) % lista.length];
+      const t = clamp(p * 0.85, 0, 0.85);
+      root.style.setProperty('--exp-c1', mezclar(actual[0], siguiente[0], t));
+      root.style.setProperty('--exp-c2', mezclar(actual[1], siguiente[1], t));
+      root.style.setProperty('--exp-glow', mezclar(actual[2], siguiente[2], t));
+    }
+
+    function actualizar() {
+      raf = 0;
+      if (!activa || reducido()) return;
+      const vh = window.innerHeight || 1;
+      let mejor = null;
+      let distancia = Infinity;
+
+      secciones.forEach((sec) => {
+        const r = sec.getBoundingClientRect();
+        if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) return;
+        const recorrido = Math.max(1, r.height - vh * 0.35);
+        const p = clamp(-r.top / recorrido, 0, 1);
+        sec.style.setProperty('--p', p.toFixed(3));
+        if (sec.dataset.visible !== '0') animarCapas(sec, p);
+        if (sec.classList.contains('exp-biblioteca')) animarLibros(p);
+
+        const centro = Math.abs(r.top + r.height / 2 - vh / 2);
+        if (centro < distancia) {
+          distancia = centro;
+          mejor = { indice: Number(sec.dataset.paleta || 0), p };
+        }
+      });
+
+      if (mejor) aplicarPaleta(mejor.indice, mejor.p);
+      animarTitulos(vh);
+    }
+
+    function solicitar() {
+      if (!activa || raf) return;
+      raf = window.requestAnimationFrame(actualizar);
+    }
+
+    function alScroll() { solicitar(); }
+
+    function alRedimensionar() {
+      actualizarFactor();
+      solicitar();
+    }
+
+    function aplicarPaletaBase() {
+      const p = paletasActuales()[0];
+      root.style.setProperty('--exp-c1', p[0]);
+      root.style.setProperty('--exp-c2', p[1]);
+      root.style.setProperty('--exp-glow', p[2]);
+    }
+
+    function sincronizarTema() {
+      if (!activa) return;
+      if (reducido()) aplicarPaletaBase();
+      else solicitar();
+    }
+
+    function iniciar() {
+      if (activa || !document.querySelector('[data-escena]')) return;
+      activa = true;
+      root.dataset.exp = 'activa';
+      aplicarPaletaBase();
+      medir();
+      observar();
+      window.addEventListener('scroll', alScroll, { passive: true });
+      window.addEventListener('resize', alRedimensionar);
+      solicitar();
+    }
+
+    function detener() {
+      if (!activa) return;
+      activa = false;
+      root.removeAttribute('data-exp');
+      window.removeEventListener('scroll', alScroll);
+      window.removeEventListener('resize', alRedimensionar);
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+      if (observer) observer.disconnect();
+      observer = null;
+      secciones = [];
+      capasPorSeccion = new Map();
+      libros = [];
+      titulos = [];
+    }
+
+    return { iniciar, detener, solicitar, sincronizarTema };
+  })();
+
 
   /* ========================================================================
      25. Arranque
