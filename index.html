@@ -2117,6 +2117,47 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; }
 }
 
 /* --------------------------------------------------------------------------
+   Redes y Comunicaciones · multiple choice y completar
+   -------------------------------------------------------------------------- */
+.redes-hero { display: grid; gap: var(--space-3); }
+.redes-hero-datos { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.redes-hero-dato { display: grid; gap: 0.1rem; min-width: 108px; }
+.redes-hero-dato strong { font-family: var(--font-display); font-size: 1.7rem; line-height: 1; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.redes-hero-dato span { font-size: var(--text-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; }
+.redes-modo-titulo { display: flex; align-items: center; gap: 0.5rem; font-weight: 750; font-size: var(--text-h3); }
+.redes-modo-icono { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: var(--radio-md); background: var(--accent-soft); border: 1px solid var(--accent-line); color: var(--accent-ink); font-size: 1rem; }
+.redes-modo-icono.dorado { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold); }
+.redes-bloques { display: grid; gap: 0.4rem; }
+.redes-bloque { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.55rem 0.7rem; border: 1px solid var(--border-soft); border-radius: var(--radio-sm); background: var(--surface); font-size: var(--text-xs); }
+.redes-bloque strong { font-weight: 650; }
+.redes-bloque span { color: var(--text-faint); font-variant-numeric: tabular-nums; }
+
+.completar-espacio {
+  display: inline-block;
+  min-width: 7ch;
+  padding: 0.05em 0.45em;
+  border-radius: 5px;
+  border-bottom: 2px solid var(--gold);
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+.completar-espacio.resuelto { border-bottom-color: var(--success); background: var(--success-soft); color: var(--success); }
+.completar-grid { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 940px) { .completar-grid { grid-template-columns: minmax(0, 1fr) 248px; } }
+.completar-side { display: grid; gap: var(--space-3); padding: 1rem; border: 1px solid var(--border); border-radius: var(--radio-lg); background: var(--surface-elevated); }
+@media (min-width: 940px) { .completar-side { position: sticky; top: 88px; } }
+.completar-nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 0.35rem; }
+.completar-nav button { min-width: 0; padding: 0.35rem 0; font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.completar-nav button[data-estado="ok"] { color: var(--success); border-color: var(--success-line); background: var(--success-soft); }
+.completar-nav button[data-estado="mal"] { color: var(--danger); border-color: var(--danger-line); background: var(--danger-soft); }
+.completar-nav button[aria-current="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+.completar-respuesta { font-size: 1.05rem; font-weight: 650; }
+.completar-respuesta::placeholder { font-weight: 400; }
+
+/* --------------------------------------------------------------------------
    Movimiento reducido: se conservan color y opacidad, se quita el desplazamiento
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
@@ -2175,6 +2216,13 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; }
             <span class="sidebar-item-texto">
               <strong>Ingeniería</strong>
               <small>Bancos, práctica y examen</small>
+            </span>
+          </button>
+          <button type="button" class="sidebar-item" data-nav="redes">
+            <span class="sidebar-item-icono" aria-hidden="true">◈</span>
+            <span class="sidebar-item-texto">
+              <strong>Redes y Comunicaciones</strong>
+              <small>Multiple choice y completar</small>
             </span>
           </button>
           <button type="button" class="sidebar-item" data-nav="sql">
@@ -2382,6 +2430,8 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; }
     prefs: 'estudio.prefs.v1',
     ultimo: 'estudio.ultimoResultado.v1',
     seedIngenieria: 'estudio.seed.ingenieria.v1',
+    seedRedes: 'estudio.seed.redes.v1',
+    redesProgreso: 'estudio.redes.completar.v1',
     sqlProgreso: 'estudio.sql.progreso.v1',
     tp7Progreso: 'estudio.tp7.jardineria.v1'
   };
@@ -3091,7 +3141,1101 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; }
 
 
   /* ========================================================================
-     4b. Banco incluido: Ingeniería de Software
+     4b. Banco incluido: Redes y Comunicaciones
+     ======================================================================== */
+
+  const BANCO_REDES = {
+  "nombre": "Redes y Comunicaciones",
+  "preguntas": [
+    {
+      "id": "redes-1",
+      "nro": 1,
+      "bloque": "Bloque 1 · Fundamentos y capa física",
+      "enunciado": "¿Cuál es una de las principales ventajas de utilizar arquitecturas de protocolos en capas (OSI / TCP/IP) y cuál es su principal desventaja?",
+      "opciones": [
+        "Ventaja: elimina completamente los encabezados de red. Desventaja: impide que distintos fabricantes interoperen.",
+        "Ventaja: modularidad y desacoplamiento entre tecnologías de distintas capas. Desventaja: sobrecarga (*overhead*) por encabezados y posible duplicación de funciones.",
+        "Ventaja: garantiza velocidad infinita en medios inalámbricos. Desventaja: solo funciona sobre cable UTP.",
+        "Ventaja: reemplaza la necesidad de direccionamiento IP. Desventaja: no permite usar aplicaciones web."
+      ],
+      "correcta": 1,
+      "explicacion": "Las capas permiten modificar una tecnología (ej. pasar de Ethernet a Wi-Fi) sin reescribir las capas superiores, a costa de añadir encabezados en cada nivel."
+    },
+    {
+      "id": "redes-2",
+      "nro": 2,
+      "bloque": "Bloque 1 · Fundamentos y capa física",
+      "enunciado": "Desde el punto de vista de un desarrollador de software, ¿en qué capas del modelo TCP/IP interactúa directamente su código al crear una aplicación cliente-servidor con sockets?",
+      "opciones": [
+        "Exclusivamente en la capa Física y de Enlace.",
+        "En la capa de Aplicación (protocolo de negocio) y la capa de Transporte (puertos y elección entre TCP o UDP).",
+        "Únicamente en la capa de Sesión de OSI.",
+        "Solo en el control de acceso al medio (MAC)."
+      ],
+      "correcta": 1,
+      "explicacion": "Las aplicaciones operan en capa de Aplicación y utilizan *sockets* de Transporte (puertos TCP/UDP) para comunicarse."
+    },
+    {
+      "id": "redes-3",
+      "nro": 3,
+      "bloque": "Bloque 1 · Fundamentos y capa física",
+      "enunciado": "¿Cuál de los siguientes pares de conceptos está definido correctamente?",
+      "opciones": [
+        "Módem: comprime video H.264 / Códec: modula señales digitales sobre líneas analógicas.",
+        "Señal analógica: toma solo valores discretos 0 y 1 / Señal digital: varía de forma continua en el tiempo.",
+        "Módem: adapta señales digitales a un medio analógico y viceversa / Códec: convierte o comprime contenido como audio o video.",
+        "Codificación: transporte físico por portadora / Señalización: asignación de direcciones IPv4."
+      ],
+      "correcta": 2,
+      "explicacion": "El módem pertenece al enlace físico de transmisión; el códec actúa sobre la representación del contenido multimedia."
+    },
+    {
+      "id": "redes-4",
+      "nro": 4,
+      "bloque": "Bloque 1 · Fundamentos y capa física",
+      "enunciado": "¿Por qué los cables de par trenzado (UTP/STP) trenzan sus pares de hilos de cobre?",
+      "opciones": [
+        "Para aumentar la resistencia eléctrica y reducir la velocidad de transmisión.",
+        "Para reducir la diafonía (*crosstalk*) entre pares y cancelar la interferencia electromagnética (EMI) externa mediante señalización diferencial.",
+        "Para permitir que la luz láser viaje sin rebotar en el revestimiento.",
+        "Para evitar el uso de conectores RJ-45."
+      ],
+      "correcta": 1,
+      "explicacion": "Al trenzar los hilos, ambos captan el mismo ruido externo y el receptor diferencial lo cancela."
+    },
+    {
+      "id": "redes-5",
+      "nro": 5,
+      "bloque": "Bloque 1 · Fundamentos y capa física",
+      "enunciado": "¿Qué diferencia técnica existe entre la fibra óptica monomodo y la multimodo?",
+      "opciones": [
+        "La monomodo usa núcleo fino (~9 µm) con láser y alcanza decenas o cientos de kilómetros; la multimodo usa núcleo más ancho (50 o 62,5 µm) con LED/VCSEL para distancias más cortas.",
+        "La multimodo es inmune a interferencias electromagnéticas y la monomodo sufre alta diafonía.",
+        "La monomodo usa conectores RJ-45 y la multimodo usa conectores BNC.",
+        "La multimodo alcanza mayor distancia que la monomodo."
+      ],
+      "correcta": 0,
+      "explicacion": "Ambas son inmunes a EMI, pero la monomodo evita la dispersión modal permitiendo enlaces de larga distancia."
+    },
+    {
+      "id": "redes-6",
+      "nro": 6,
+      "bloque": "Bloque 1 · Fundamentos y capa física",
+      "enunciado": "¿Qué modo de transmisión permite enviar y recibir datos en ambos sentidos de manera simultánea, como ocurre en un enlace Ethernet moderno entre un PC y un Switch?",
+      "opciones": [
+        "Simplex",
+        "Half-duplex",
+        "Full-duplex",
+        "Broadcast unidireccional"
+      ],
+      "correcta": 2,
+      "explicacion": "*Full-duplex* permite transmisión y recepción simultánea sin colisiones; *half-duplex* alterna ambos sentidos (ej. hubs o walkie-talkies)."
+    },
+    {
+      "id": "redes-7",
+      "nro": 7,
+      "bloque": "Bloque 1 · Fundamentos y capa física",
+      "enunciado": "¿Qué característica de una arquitectura de red permite priorizar el tráfico de voz o videoconferencia frente a descargas de archivos cuando hay congestión?",
+      "opciones": [
+        "Tolerancia a fallas",
+        "Escalabilidad horizontal",
+        "Calidad de Servicio (QoS)",
+        "Conmutación de mensajes"
+      ],
+      "correcta": 2,
+      "explicacion": "QoS clasifica y prioriza paquetes sensibles al retardo y al *jitter* (como VoIP) sobre el tráfico elástico."
+    },
+    {
+      "id": "redes-8",
+      "nro": 8,
+      "bloque": "Bloque 1 · Fundamentos y capa física",
+      "enunciado": "¿Cómo se organiza la topología global de Internet y qué rol cumplen los ISP?",
+      "opciones": [
+        "Es una topología en anillo centralizada gestionada por un único servidor raíz mundial.",
+        "Es una jerarquía interconectada de Sistemas Autónomos (AS) administrados por ISP de distintos niveles (*Tier 1, 2, 3*) mediante acuerdos de *peering* y tránsito.",
+        "Es una red exclusivamente *Peer-to-Peer* sin jerarquía ni routers de borde.",
+        "Es una red privada virtual única administrada por el protocolo ARP."
+      ],
+      "correcta": 1,
+      "explicacion": "Los ISP conectan redes locales a la red global interconectando Sistemas Autónomos de forma jerárquica."
+    },
+    {
+      "id": "redes-9",
+      "nro": 9,
+      "bloque": "Bloque 1 · Fundamentos y capa física",
+      "enunciado": "¿Cuál de las siguientes afirmaciones diferencia correctamente una red Cliente-Servidor de una red Peer-to-Peer (P2P)?",
+      "opciones": [
+        "En P2P cada nodo puede actuar simultáneamente como cliente y como servidor sin un nodo central dedicado.",
+        "En Cliente-Servidor no se utiliza el protocolo TCP/IP.",
+        "Las redes P2P solo funcionan sobre fibra óptica monomodo.",
+        "Las redes Cliente-Servidor utilizan exclusivamente direcciones IP públicas y nunca privadas."
+      ],
+      "correcta": 0,
+      "explicacion": "Mientras Cliente-Servidor centraliza recursos en servidores dedicados, P2P distribuye roles entre pares equivalentes."
+    },
+    {
+      "id": "redes-10",
+      "nro": 10,
+      "bloque": "Bloque 1 · Fundamentos y capa física",
+      "enunciado": "¿Qué diferencia al cable coaxial en banda base respecto del cable coaxial en banda ancha?",
+      "opciones": [
+        "El de banda base usa pulsos de luz y el de banda ancha usa señales eléctricas.",
+        "El de banda base ocupa todo el canal para una única señal digital (ej. 10BASE2), mientras que el de banda ancha divide el espectro en múltiples canales analógicos simultáneos (ej. DOCSIS).",
+        "El de banda base no requiere blindaje metálico y el de banda ancha sí.",
+        "El de banda ancha solo permite comunicación *simplex*."
+      ],
+      "correcta": 1,
+      "explicacion": "Banda ancha emplea multiplexación por división de frecuencia para coexistencia de TV, voz y datos."
+    },
+    {
+      "id": "redes-11",
+      "nro": 11,
+      "bloque": "Bloque 1 · Fundamentos y capa física",
+      "enunciado": "Si necesita conectar dos switches antiguos que no soportan la función *Auto-MDI-X* mediante cable UTP, ¿qué configuración de armado debe utilizar?",
+      "opciones": [
+        "Cable directo (T568B en ambos extremos).",
+        "Cable directo (T568A en ambos extremos).",
+        "Cable cruzado (T568A en un extremo y T568B en el otro).",
+        "Cable coaxial con terminadores BNC de 50 ohmios."
+      ],
+      "correcta": 2,
+      "explicacion": "Dispositivos de igual tipo (Switch-Switch o PC-PC) requieren cruzar los pares TX y RX (pines 1-2 con 3-6) cuando no hay Auto-MDI-X."
+    },
+    {
+      "id": "redes-12",
+      "nro": 12,
+      "bloque": "Bloque 1 · Fundamentos y capa física",
+      "enunciado": "Al armar un cable UTP con conector RJ-45, ¿por qué la norma exige no destrenzar más de ~1,3 cm de los pares internos?",
+      "opciones": [
+        "Porque de lo contrario cambia la dirección MAC de la placa de red.",
+        "Porque se pierde la cancelación electromagnética entre los hilos del par, aumentando la diafonía (*crosstalk*) y la sensibilidad al ruido externo (EMI).",
+        "Porque el conector RJ-45 tiene solo 6 pines activos.",
+        "Porque el protocolo TCP bloquea enlaces con pares destrenzados."
+      ],
+      "correcta": 1,
+      "explicacion": "El trenzado equilibra la exposición al ruido en ambos hilos para que la señal diferencial cancele la interferencia."
+    },
+    {
+      "id": "redes-13",
+      "nro": 13,
+      "bloque": "Bloque 2 · Enlace y redes LAN",
+      "enunciado": "En la técnica de entramado (*framing*) por inserción de bits (*bit stuffing*), ¿qué hace el emisor cuando en los datos aparece una secuencia de cinco bits `1` consecutivos?",
+      "opciones": [
+        "Descarta la trama completa por error de CRC.",
+        "Inserta automáticamente un bit `0` después de los cinco `1`s para evitar que se confunda con la bandera `01111110`.",
+        "Agrega un byte de escape `0x7D`.",
+        "Convierte todos los bits en ceros."
+      ],
+      "correcta": 1,
+      "explicacion": "En protocolos como HDLC, el bit `0` insertado evita que la secuencia de bandera `01111110` aparezca accidentalmente dentro del *payload*."
+    },
+    {
+      "id": "redes-14",
+      "nro": 14,
+      "bloque": "Bloque 2 · Enlace y redes LAN",
+      "enunciado": "¿Cuál es la diferencia principal entre un Hub y un Switch de Capa 2?",
+      "opciones": [
+        "El Hub opera en Capa 2 usando tabla MAC y el Switch opera en Capa 1 repitiendo señales.",
+        "El Hub comparte un único dominio de colisión entre todos sus puertos (capa 1), mientras que el Switch crea un dominio de colisión independiente por cada puerto y conmuta según direcciones MAC (capa 2).",
+        "El Switch enruta paquetes entre distintas subredes IP y el Hub solo funciona en Wi-Fi.",
+        "No existe ninguna diferencia técnica entre ambos."
+      ],
+      "correcta": 1,
+      "explicacion": "El Hub es un repetidor multipuerto de Capa 1; el Switch microsegmenta los dominios de colisión en Capa 2 mediante su tabla CAM."
+    },
+    {
+      "id": "redes-15",
+      "nro": 15,
+      "bloque": "Bloque 2 · Enlace y redes LAN",
+      "enunciado": "¿Cómo opera el protocolo ARP (Address Resolution Protocol) en una red local IPv4 sobre Ethernet?",
+      "opciones": [
+        "Envía un ARP Request en unicast y recibe un ARP Reply en broadcast.",
+        "Envía un ARP Request en broadcast (`FF:FF:FF:FF:FF:FF`) preguntando por una IP, y el host dueño responde con un ARP Reply en unicast indicando su dirección MAC.",
+        "Traduce nombres de dominio (como `google.com`) a direcciones IP.",
+        "Enruta paquetes a través de múltiples routers en Internet."
+      ],
+      "correcta": 1,
+      "explicacion": "ARP resuelve IPv4 a MAC dentro del mismo segmento LAN usando broadcast para consultar y unicast para responder."
+    },
+    {
+      "id": "redes-16",
+      "nro": 16,
+      "bloque": "Bloque 2 · Enlace y redes LAN",
+      "enunciado": "¿Por qué ARP es vulnerable a ataques de *ARP Spoofing* (envenenamiento de caché)?",
+      "opciones": [
+        "Porque utiliza cifrado de 512 bits muy lento.",
+        "Porque es un protocolo sin estado ni autenticación: los hosts aceptan respuestas ARP sin verificar si realmente provienen del dueño legítimo de la IP.",
+        "Porque funciona únicamente sobre el puerto TCP 80.",
+        "Porque solo funciona en redes IPv6."
+      ],
+      "correcta": 1,
+      "explicacion": "Al carecer de autenticación, un atacante puede enviar respuestas ARP falsas asociando su propia MAC a la IP del *gateway*."
+    },
+    {
+      "id": "redes-17",
+      "nro": 17,
+      "bloque": "Bloque 2 · Enlace y redes LAN",
+      "enunciado": "En Ethernet IEEE 802.3 clásico, ¿por qué se exige que una trama tenga una longitud mínima de 64 bytes (512 bits)?",
+      "opciones": [
+        "Para que quepa la dirección IPv6 completa en el preámbulo.",
+        "Para garantizar que el emisor siga transmitiendo durante al menos el *slot time* (RTT máximo) y pueda detectar una colisión en CSMA/CD antes de terminar la trama.",
+        "Porque los switches no pueden leer tramas menores a 64 bytes.",
+        "Para evitar el uso de direcciones MAC de 48 bits."
+      ],
+      "correcta": 1,
+      "explicacion": "Si la trama terminara antes de que la señal de colisión regrese al emisor, este creería que se transmitió sin errores."
+    },
+    {
+      "id": "redes-18",
+      "nro": 18,
+      "bloque": "Bloque 2 · Enlace y redes LAN",
+      "enunciado": "Compare los protocolos de ventana deslizante Go-Back-N (Retroceso N) y Selective Repeat (Repetición Selectiva):",
+      "opciones": [
+        "En Go-Back-N se retransmite solo la trama errónea; en Selective Repeat se retransmiten todas las posteriores.",
+        "En Selective Repeat el receptor almacena tramas válidas fuera de orden en buffer y solo se retransmite la trama perdida o dañada, mientras que en Go-Back-N el receptor descarta toda trama posterior a una errónea.",
+        "Selective Repeat requiere menos memoria de buffer en el receptor que Go-Back-N.",
+        "Ambos protocolos tienen exactamente el mismo tamaño máximo de ventana ($2^n$)."
+      ],
+      "correcta": 1,
+      "explicacion": "Selective Repeat optimiza el uso del enlace retransmitiendo solo tramas fallidas, a costa de mayor complejidad y buffer en ambos extremos."
+    },
+    {
+      "id": "redes-19",
+      "nro": 19,
+      "bloque": "Bloque 2 · Enlace y redes LAN",
+      "enunciado": "[Pregunta Trampa de Examen] Si se utilizan $n = 3$ bits para numerar las tramas en un protocolo de ventana deslizante, ¿cuál es el tamaño máximo de ventana permitido en Go-Back-N y en Selective Repeat respectivamente?",
+      "opciones": [
+        "Go-Back-N: 8 | Selective Repeat: 8",
+        "Go-Back-N: 7 ($2^n - 1$) | Selective Repeat: 4 ($2^{n-1}$)",
+        "Go-Back-N: 4 | Selective Repeat: 7",
+        "Go-Back-N: 3 | Selective Repeat: 6"
+      ],
+      "correcta": 1,
+      "explicacion": "En Go-Back-N el máximo es $2^n - 1 = 7$; en Selective Repeat es la mitad del espacio de secuencia ($2^{n-1} = 4$) para evitar solapamiento entre tramas nuevas y retransmisiones ante ACK perdidos."
+    },
+    {
+      "id": "redes-20",
+      "nro": 20,
+      "bloque": "Bloque 2 · Enlace y redes LAN",
+      "enunciado": "¿Qué tipo de servicio de Capa de Enlace utiliza habitualmente Wi-Fi (IEEE 802.11) y por qué?",
+      "opciones": [
+        "Orientado a conexión sin confirmación, porque el aire no tiene interferencias.",
+        "No orientado a conexión con confirmación (ACK por trama), debido a la alta tasa de errores e interferencias del medio inalámbrico.",
+        "No orientado a conexión sin confirmación, igual que Ethernet cableado.",
+        "Conmutación de circuitos dedicada por usuario."
+      ],
+      "correcta": 1,
+      "explicacion": "En enlaces inalámbricos esperar hasta TCP para detectar pérdidas sería demasiado lento, por lo que Capa 2 confirma cada trama."
+    },
+    {
+      "id": "redes-21",
+      "nro": 21,
+      "bloque": "Bloque 2 · Enlace y redes LAN",
+      "enunciado": "En el algoritmo de detección de errores CRC (Código de Redundancia Cíclica), ¿qué operación matemática realizan el emisor y el receptor y qué propiedad garantiza un polinomio generador $G(x)$ que contiene el factor $(x + 1)$?",
+      "opciones": [
+        "Suma decimal; detecta solo errores de 2 bits.",
+        "División binaria de polinomios en aritmética módulo 2 (XOR); si contiene $(x + 1)$ detecta todos los errores con un número impar de bits alterados.",
+        "Cifrado RSA; corrige automáticamente hasta 16 bits erróneos.",
+        "Multiplicación hexadecimal; garantiza entrega ordenada en Capa 4."
+      ],
+      "correcta": 1,
+      "explicacion": "El CRC opera mediante división módulo 2 (XOR) y un generador divisible por $(x+1)$ detecta cualquier cantidad impar de bits erróneos."
+    },
+    {
+      "id": "redes-22",
+      "nro": 22,
+      "bloque": "Bloque 2 · Enlace y redes LAN",
+      "enunciado": "Compare los protocolos de acceso al medio: ¿cuál es la eficiencia máxima teórica de ALOHA Puro frente a ALOHA Ranurado (*Slotted ALOHA*)?",
+      "opciones": [
+        "ALOHA Puro: 50% | ALOHA Ranurado: 100%",
+        "ALOHA Puro: 18,4% | ALOHA Ranurado: 36,8%",
+        "ALOHA Puro: 36,8% | ALOHA Ranurado: 18,4%",
+        "Ambos tienen una eficiencia fija del 10%."
+      ],
+      "correcta": 1,
+      "explicacion": "Al sincronizar el inicio de transmisiones en ranuras (*slots*), ALOHA Ranurado reduce a la mitad la ventana de colisión y duplica el rendimiento máximo."
+    },
+    {
+      "id": "redes-23",
+      "nro": 23,
+      "bloque": "Bloque 2 · Enlace y redes LAN",
+      "enunciado": "¿Qué condición técnica debe cumplir un switch de 24 puertos Gigabit Ethernet (1 Gbps) para ser considerado \"no bloqueante\" (*non-blocking*)?",
+      "opciones": [
+        "Tener una tabla MAC de al menos 24 entradas.",
+        "Tener una capacidad de conmutación interna (*switching capacity*) de al menos 48 Gbps.",
+        "Operar únicamente en modo *half-duplex*.",
+        "Reenviar todas las tramas unicast por todos los puertos simultáneamente."
+      ],
+      "correcta": 1,
+      "explicacion": "Para no bloquear tráfico *full-duplex* simultáneo en todos los puertos se requiere $\\text{Puertos} \\times \\text{Velocidad} \\times 2 = 24 \\times 1\\text{ Gbps} \\times 2 = 48\\text{ Gbps}$."
+    },
+    {
+      "id": "redes-24",
+      "nro": 24,
+      "bloque": "Bloque 2 · Enlace y redes LAN",
+      "enunciado": "Un host `192.168.1.10/24` necesita enviar un paquete IP a un servidor remoto `8.8.8.8`. ¿Para qué dirección IP emitirá su solicitud ARP?",
+      "opciones": [
+        "Para `8.8.8.8` directamente.",
+        "Para `255.255.255.255`.",
+        "Para la dirección IP de su puerta de enlace predeterminada (*default gateway*).",
+        "No utiliza ARP porque `8.8.8.8` es un servidor DNS."
+      ],
+      "correcta": 2,
+      "explicacion": "ARP no atraviesa routers; para destinos fuera de la subred local el host necesita la MAC del router de salida."
+    },
+    {
+      "id": "redes-25",
+      "nro": 25,
+      "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+      "enunciado": "¿Cuál de las siguientes afirmaciones define correctamente al protocolo IPv4?",
+      "opciones": [
+        "Es orientado a conexión, garantiza el orden de llegada y retransmite paquetes perdidos.",
+        "Es no orientado a conexión y de mejor esfuerzo (*best effort*): no garantiza entrega, orden ni ausencia de duplicados, y verifica errores solo en su cabecera.",
+        "Realiza control de flujo extremo a extremo mediante ventanas deslizantes.",
+        "Utiliza direcciones físicas de 48 bits asignadas de fábrica."
+      ],
+      "correcta": 1,
+      "explicacion": "IP ofrece un servicio sin conexión (CLNS); la confiabilidad, el orden y el control de flujo corresponden a TCP."
+    },
+    {
+      "id": "redes-26",
+      "nro": 26,
+      "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+      "enunciado": "¿Qué sucede cuando un router recibe un datagrama IPv4 cuyo campo TTL vale `1` y debe reenviarlo a otro router?",
+      "opciones": [
+        "Lo reenvía normalmente poniendo el TTL en `255`.",
+        "Decrementa el TTL a `0`, descarta el datagrama y envía al emisor un mensaje **ICMP Time Exceeded (Tipo 11)**.",
+        "Fragmenta el datagrama en paquetes de 64 bytes.",
+        "Lo convierte en una trama ARP broadcast."
+      ],
+      "correcta": 1,
+      "explicacion": "Al llegar a 0 se descarta el paquete para evitar bucles infinitos y se notifica con ICMP Tipo 11 (fundamento de `traceroute`)."
+    },
+    {
+      "id": "redes-27",
+      "nro": 27,
+      "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+      "enunciado": "¿Qué ocurre si un datagrama IPv4 de 1500 bytes llega a un router cuya interfaz de salida tiene un MTU de 1400 bytes y el bit **DF (*Don't Fragment*)** está activado (`DF = 1`)?",
+      "opciones": [
+        "El router lo fragmenta en dos paquetes de 1400 y 100 bytes.",
+        "El router descarta el datagrama y responde con **ICMP Destination Unreachable (Tipo 3, Código 4: fragmentación necesaria y DF activo)**.",
+        "El router ignora el bit DF y lo envía entero.",
+        "El router comprime la cabecera IP a 8 bytes."
+      ],
+      "correcta": 1,
+      "explicacion": "Cuando `DF = 1`, ningún router puede fragmentar el paquete; este mecanismo es la base de *Path MTU Discovery*."
+    },
+    {
+      "id": "redes-28",
+      "nro": 28,
+      "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+      "enunciado": "[Cálculo de Fragmentación IPv4] Un datagrama IPv4 con cabecera estándar de 20 bytes transporta **2000 bytes de datos** (Total Length = 2020 bytes) y debe atravesar un enlace con **MTU = 1500 bytes** (`DF = 0`). ¿Cómo queda dividido?",
+      "opciones": [
+        "2 fragmentos: el primero con 1480 bytes de datos (`MF=1`, `Offset=0`) y el segundo con 520 bytes de datos (`MF=0`, `Offset=185`).",
+        "2 fragmentos: el primero con 1500 bytes de datos (`MF=1`, `Offset=0`) y el segundo con 500 bytes de datos (`MF=0`, `Offset=1500`).",
+        "2 fragmentos: el primero con 1480 bytes de datos (`MF=0`, `Offset=0`) y el segundo con 520 bytes de datos (`MF=1`, `Offset=1480`).",
+        "No se fragmenta porque 2020 bytes es menor al máximo de 65.535 bytes."
+      ],
+      "correcta": 0,
+      "explicacion": "Con MTU 1500 y 20 B de cabecera IP, caben máximo **1480 bytes de datos** (múltiplo de 8) en el primer fragmento (`MF=1`, `Offset=0`). Los 520 bytes restantes van en el segundo fragmento (`MF=0`) con `Offset = 1480 / 8 = 185`."
+    },
+    {
+      "id": "redes-29",
+      "nro": 29,
+      "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+      "enunciado": "¿Por qué los routers deben recalcular el campo *Header Checksum* de IPv4 en cada salto?",
+      "opciones": [
+        "Porque cambia la dirección IP de origen en cada router.",
+        "Porque el campo **TTL** se decrementa en cada router, modificando el contenido de la cabecera.",
+        "Porque el payload de aplicación se cifra en cada salto.",
+        "Porque cambia el puerto TCP destino."
+      ],
+      "correcta": 1,
+      "explicacion": "El checksum cubre toda la cabecera IP; al modificarse el TTL en cada salto, el valor de verificación cambia."
+    },
+    {
+      "id": "redes-30",
+      "nro": 30,
+      "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+      "enunciado": "¿Cuál es la diferencia fundamental entre un protocolo de enrutamiento por Vector de Distancia (RIP) y uno por Estado de Enlace (OSPF)?",
+      "opciones": [
+        "RIP usa el algoritmo de Dijkstra y OSPF usa Bellman-Ford.",
+        "En RIP cada router solo intercambia sus distancias estimadas con sus vecinos directos; en OSPF cada router conoce la topología completa de su área y calcula rutas con Dijkstra.",
+        "RIP es un protocolo de Capa 2 y OSPF es un protocolo de Capa 4.",
+        "OSPF solo funciona con rutas estáticas configuradas manualmente."
+      ],
+      "correcta": 1,
+      "explicacion": "Esta visión global permite que OSPF converja mucho más rápido y escale mejor que RIP."
+    },
+    {
+      "id": "redes-31",
+      "nro": 31,
+      "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+      "enunciado": "¿A qué clase histórica (classful) pertenece la dirección IP `129.47.129.254` y cuál es su máscara por defecto?",
+      "opciones": [
+        "Clase A (`255.0.0.0`)",
+        "Clase B (`255.255.0.0`)",
+        "Clase C (`255.255.255.0`)",
+        "Clase D (Multicast)"
+      ],
+      "correcta": 1,
+      "explicacion": "El primer octeto `129` cae en el rango `128–191` (bits iniciales `10`), correspondiente a Clase B con máscara `/16`."
+    },
+    {
+      "id": "redes-32",
+      "nro": 32,
+      "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+      "enunciado": "Dada la dirección de host `198.101.6.55/28`, ¿cuáles son su dirección de subred y su dirección de broadcast?",
+      "opciones": [
+        "Subred: `198.101.6.0` | Broadcast: `198.101.6.255`",
+        "Subred: `198.101.6.48` | Broadcast: `198.101.6.63`",
+        "Subred: `198.101.6.32` | Broadcast: `198.101.6.63`",
+        "Subred: `198.101.6.54` | Broadcast: `198.101.6.56`"
+      ],
+      "correcta": 1,
+      "explicacion": "`/28` (`255.255.255.240`) avanza en bloques de 16 en el cuarto octeto (`0, 16, 32, 48, 64...`). El host `.55` pertenece al bloque `48–63`."
+    },
+    {
+      "id": "redes-33",
+      "nro": 33,
+      "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+      "enunciado": "Una empresa tiene la red `192.168.4.0/24` y necesita crear al menos **5 subredes** con capacidad para al menos **20 hosts utilizables** cada una. ¿Qué máscara debe aplicar?",
+      "opciones": [
+        "`255.255.255.240` (`/28`) — da 16 subredes de 14 hosts útiles.",
+        "`255.255.255.224` (`/27`) — da 8 subredes de 30 hosts útiles.",
+        "`255.255.255.192` (`/26`) — da 4 subredes de 62 hosts útiles.",
+        "`255.255.255.248` (`/29`) — da 32 subredes de 6 hosts útiles."
+      ],
+      "correcta": 1,
+      "explicacion": "`/27` deja 5 bits de host ($2^5 - 2 = 30 \\ge 20$ hosts) y toma 3 bits de subred ($2^3 = 8 \\ge 5$ subredes)."
+    },
+    {
+      "id": "redes-34",
+      "nro": 34,
+      "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+      "enunciado": "[Caso TP 6] Se desea subdividir la red `192.168.10.0/24` para conectar 10 vecinos aislados entre sí, donde cada subred requiere solo 2 IPs utilizables (1 para el router y 1 para el PC del vecino). ¿Qué máscara debe utilizarse?",
+      "opciones": [
+        "`/27` (`255.255.255.224`)",
+        "`/28` (`255.255.255.240`)",
+        "`/29` (`255.255.255.248`)",
+        "`/30` (`255.255.255.252`)"
+      ],
+      "correcta": 3,
+      "explicacion": "Con 2 bits de host se obtienen $2^2 - 2 = 2$ IPs utilizables por subred y $2^6 = 64$ subredes disponibles (suficientes para los 10 vecinos)."
+    },
+    {
+      "id": "redes-35",
+      "nro": 35,
+      "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+      "enunciado": "[Caso VLSM - TP 6] Aplicando VLSM sobre `192.168.0.0/24` para: Sala de Informática (20 hosts + gateway = 21 IPs) y Sala de Profesores (5 hosts + gateway = 6 IPs), ¿qué prefijos óptimos corresponden a cada área respectivamente?",
+      "opciones": [
+        "`/26` para Informática y `/28` para Profesores.",
+        "`/27` para Informática y `/29` para Profesores.",
+        "`/28` para Informática y `/30` para Profesores.",
+        "`/25` para Informática y `/27` para Profesores."
+      ],
+      "correcta": 1,
+      "explicacion": "`/27` brinda $2^5 - 2 = 30$ IPs útiles (cubre las 21 requeridas) y `/29` brinda $2^3 - 2 = 6$ IPs útiles (cubre exactamente las 6 requeridas)."
+    },
+    {
+      "id": "redes-36",
+      "nro": 36,
+      "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+      "enunciado": "[Topología Packet Tracer - TP 6] Si tiene la red `192.168.50.0` con máscara `255.255.255.128` (`/25`), ubicando a \"Secretaría\" en la primera subred (`192.168.50.0/25`) y a \"Maestros\" en la segunda subred (`192.168.50.128/25`), ¿qué dispositivo es indispensable para que puedan hacerse `ping` entre sí?",
+      "opciones": [
+        "Un Hub de 24 puertos.",
+        "Un Router (o switch multicapa de Capa 3) con una interfaz configurada en cada subred como *gateway*.",
+        "Un repetidor de señal física.",
+        "Un cable cruzado uniendo ambos switches directamente sin router."
+      ],
+      "correcta": 1,
+      "explicacion": "Al tener máscara `/25`, `.1–.126` y `.129–.254` pertenecen a subredes lógicas distintas; la comunicación entre subredes requiere enrutamiento de Capa 3."
+    },
+    {
+      "id": "redes-37",
+      "nro": 37,
+      "bloque": "Bloque 4 · Transporte y diagnóstico",
+      "enunciado": "¿Qué funcionalidad esencial agrega el protocolo UDP por encima del protocolo IP?",
+      "opciones": [
+        "Retransmisión automática de paquetes perdidos y control de congestión.",
+        "Multiplexación y demultiplexación mediante números de puerto para entregar datos al proceso/aplicación correcto dentro del host.",
+        "Cifrado TLS nativo en todos los datagramas.",
+        "Resolución de direcciones IP a direcciones MAC."
+      ],
+      "correcta": 1,
+      "explicacion": "IP entrega paquetes entre hosts; UDP añade puertos (en una cabecera de 8 bytes) y checksum para identificar procesos específicos."
+    },
+    {
+      "id": "redes-38",
+      "nro": 38,
+      "bloque": "Bloque 4 · Transporte y diagnóstico",
+      "enunciado": "¿Para cuál de los siguientes grupos de aplicaciones es más adecuado utilizar UDP en lugar de TCP?",
+      "opciones": [
+        "Transferencia de archivos (FTP), correo electrónico (SMTP) y banca electrónica.",
+        "Voz sobre IP (VoIP), videollamadas en tiempo real, juegos online y consultas DNS breves.",
+        "Navegación web tradicional (HTTP/1.1) y descarga de actualizaciones de software.",
+        "Acceso remoto seguro por consola (SSH)."
+      ],
+      "correcta": 1,
+      "explicacion": "En tiempo real prima la baja latencia; retransmitir un paquete de voz atrasado perjudica la fluidez más que perderlo."
+    },
+    {
+      "id": "redes-39",
+      "nro": 39,
+      "bloque": "Bloque 4 · Transporte y diagnóstico",
+      "enunciado": "Si los paquetes de una misma transmisión toman rutas distintas en Internet y llegan desordenados al destino, ¿cómo se comportan TCP y UDP?",
+      "opciones": [
+        "Ambos protocolos reordenan los paquetes antes de entregarlos a la aplicación.",
+        "TCP los reordena usando sus números de secuencia; UDP los entrega a la aplicación tal como llegan, sin reordenarlos.",
+        "UDP solicita retransmisión de los paquetes desordenados y TCP los descarta.",
+        "Ninguno de los dos permite que los paquetes viajen por rutas distintas."
+      ],
+      "correcta": 1,
+      "explicacion": "UDP no mantiene estado ni números de secuencia; el reordenamiento o manejo de *jitter* queda a cargo de la aplicación."
+    },
+    {
+      "id": "redes-40",
+      "nro": 40,
+      "bloque": "Bloque 4 · Transporte y diagnóstico",
+      "enunciado": "¿Cuál es la diferencia entre Control de Flujo y Control de Congestión en TCP?",
+      "opciones": [
+        "Control de flujo protege a los routers de la red (`cwnd`); control de congestión protege al receptor (`rwnd`).",
+        "Control de flujo evita desbordar el buffer del receptor mediante la ventana anunciada (`rwnd`); control de congestión evita saturar la red ajustando la ventana de congestión (`cwnd`).",
+        "Ambos son exactamente lo mismo y se configuran en la cabecera Ethernet.",
+        "Control de flujo solo existe en UDP."
+      ],
+      "correcta": 1,
+      "explicacion": "El emisor TCP envía como máximo $\\min(\\text{rwnd}, \\text{cwnd})$ para respetar tanto la capacidad del destino como la de la red."
+    },
+    {
+      "id": "redes-41",
+      "nro": 41,
+      "bloque": "Bloque 4 · Transporte y diagnóstico",
+      "enunciado": "Durante la fase de *Slow Start* (Arranque Lento) de TCP, ¿cómo crece la ventana de congestión (`cwnd`) antes de alcanzar el umbral `ssthresh`?",
+      "opciones": [
+        "De forma lineal, sumando 1 byte cada 10 segundos.",
+        "De forma exponencial, duplicándose en cada RTT (1, 2, 4, 8 segmentos...) hasta alcanzar `ssthresh`.",
+        "Se mantiene fija en 65.535 bytes desde el primer paquete.",
+        "Disminuye a la mitad con cada ACK recibido."
+      ],
+      "correcta": 1,
+      "explicacion": "Cada ACK recibido en *Slow Start* incrementa `cwnd` en 1 segmento, lo que equivale a duplicar la ventana por cada RTT hasta `ssthresh`, donde pasa a crecimiento lineal (*Congestion Avoidance*)."
+    },
+    {
+      "id": "redes-42",
+      "nro": 42,
+      "bloque": "Bloque 4 · Transporte y diagnóstico",
+      "enunciado": "¿De dónde surge el valor máximo de **65.515 bytes** para la carga útil de un datagrama IPv4 (tamaño máximo de un segmento TCP completo) sin opciones?",
+      "opciones": [
+        "De multiplicar 1500 bytes de MTU por 44 tramas.",
+        "De restar los 20 bytes de cabecera IPv4 mínima al tamaño máximo de datagrama IPv4 ($2^{16} - 1 = 65.535$ bytes).",
+        "De la capacidad máxima de la tabla MAC de un switch.",
+        "De sumar los 64 bytes mínimos de Ethernet más la cabecera UDP."
+      ],
+      "correcta": 1,
+      "explicacion": "$65.535 - 20\\text{ (cabecera IP)} = 65.515\\text{ bytes}$. Si se restan además 20 bytes de cabecera TCP, quedan **65.495 bytes** de MSS teórico."
+    },
+    {
+      "id": "redes-43",
+      "nro": 43,
+      "bloque": "Bloque 4 · Transporte y diagnóstico",
+      "enunciado": "¿Cuál de las siguientes asociaciones entre puerto bien conocido, protocolo de transporte y servicio es INCORRECTA?",
+      "opciones": [
+        "Puerto 80 / TCP — HTTP",
+        "Puerto 443 / TCP — HTTPS",
+        "Puerto 53 / UDP (y TCP) — DNS",
+        "Puerto 25 / UDP — DHCP"
+      ],
+      "correcta": 3,
+      "explicacion": "El puerto **25/TCP** corresponde a **SMTP** (correo electrónico); **DHCP** utiliza los puertos **67 y 68 sobre UDP**."
+    },
+    {
+      "id": "redes-44",
+      "nro": 44,
+      "bloque": "Bloque 4 · Transporte y diagnóstico",
+      "enunciado": "¿Qué comando y modificador de `netstat` permite visualizar todos los puertos abiertos en estado `LISTENING` (servicios escuchando conexiones entrantes) en un equipo?",
+      "opciones": [
+        "`netstat -r`",
+        "`netstat -a`",
+        "`netstat -p icmp`",
+        "`ipconfig /flushdns`"
+      ],
+      "correcta": 1,
+      "explicacion": "`netstat -a` lista tanto las conexiones activas como los puertos en escucha (`LISTENING`), fundamental para auditar servicios expuestos."
+    },
+    {
+      "id": "redes-45",
+      "nro": 45,
+      "bloque": "Bloque 4 · Transporte y diagnóstico",
+      "enunciado": "Al ejecutar `netstat -s` en un servidor con lentitud de red, observa un incremento acelerado en el contador de \"Segmentos TCP retransmitidos\". ¿Qué indica este síntoma?",
+      "opciones": [
+        "Que el servidor tiene demasiada memoria RAM disponible.",
+        "Que hay pérdida de paquetes, congestión en el trayecto o problemas de MTU/fragmentación que obligan a reenviar datos no confirmados.",
+        "Que el protocolo ARP está funcionando en modo *full-duplex*.",
+        "Que todos los clientes se están conectando exclusivamente por UDP."
+      ],
+      "correcta": 1,
+      "explicacion": "Las retransmisiones TCP disparan el control de congestión reduciendo `cwnd` y degradando el rendimiento percibido por los usuarios."
+    }
+  ]
+};
+
+  const COMPLETAR_REDES = [
+  {
+    "nro": 1,
+    "bloque": "Bloque 1 · Fundamentos y capa física",
+    "texto": "La arquitectura en capas aporta modularidad, pero paga un costo extra por los encabezados de cada nivel: se llama ____.",
+    "respuesta": "sobrecarga",
+    "variantes": "overhead|sobrecarga por encabezados",
+    "pista": "También se conoce con su nombre en inglés.",
+    "explicacion": "Las capas permiten cambiar una tecnología sin reescribir las superiores, a costa de añadir encabezados en cada nivel.",
+    "id": "comp-redes-1"
+  },
+  {
+    "nro": 2,
+    "bloque": "Bloque 1 · Fundamentos y capa física",
+    "texto": "Al crear una aplicación cliente-servidor con sockets, el código interactúa con la capa de Aplicación y con la capa de ____ del modelo TCP/IP.",
+    "respuesta": "transporte",
+    "variantes": "capa de transporte|transport",
+    "pista": "Es la capa de los puertos y de la elección entre TCP y UDP.",
+    "explicacion": "Las aplicaciones usan sockets de Transporte (puertos TCP/UDP) para comunicarse.",
+    "id": "comp-redes-2"
+  },
+  {
+    "nro": 3,
+    "bloque": "Bloque 1 · Fundamentos y capa física",
+    "texto": "El dispositivo que adapta señales digitales a un medio analógico y viceversa es el ____.",
+    "respuesta": "módem",
+    "variantes": "modem|modulador demodulador",
+    "pista": "No lo confundas con el códec, que convierte o comprime contenido multimedia.",
+    "explicacion": "El módem actúa sobre la transmisión física; el códec actúa sobre la representación del contenido.",
+    "id": "comp-redes-3"
+  },
+  {
+    "nro": 4,
+    "bloque": "Bloque 1 · Fundamentos y capa física",
+    "texto": "Los pares del cable UTP se trenzan para reducir la ____ entre pares y cancelar interferencias externas por señalización diferencial.",
+    "respuesta": "diafonía",
+    "variantes": "diafonia|crosstalk|interferencia entre pares",
+    "pista": "Es el mismo fenómeno que en inglés se llama crosstalk.",
+    "explicacion": "Al trenzar, ambos hilos captan el mismo ruido y el receptor diferencial lo cancela.",
+    "id": "comp-redes-4"
+  },
+  {
+    "nro": 5,
+    "bloque": "Bloque 1 · Fundamentos y capa física",
+    "texto": "La fibra ____ tiene un núcleo de unos 9 µm, usa láser y alcanza decenas o cientos de kilómetros.",
+    "respuesta": "monomodo",
+    "variantes": "mono modo|single mode|monomodal",
+    "pista": "Evita la dispersión modal; por eso llega más lejos que la multimodo.",
+    "explicacion": "La multimodo usa núcleo más ancho con LED/VCSEL y distancias más cortas; ambas son inmunes a EMI.",
+    "id": "comp-redes-5"
+  },
+  {
+    "nro": 6,
+    "bloque": "Bloque 1 · Fundamentos y capa física",
+    "texto": "El modo de transmisión que permite enviar y recibir datos al mismo tiempo en un enlace Ethernet moderno es ____.",
+    "respuesta": "full-duplex",
+    "variantes": "full duplex|dúplex completo|duplex completo|full-duplex",
+    "pista": "Su opuesto alterna los sentidos, como un walkie-talkie.",
+    "explicacion": "Full-duplex transmite y recibe simultáneamente sin colisiones; half-duplex alterna ambos sentidos.",
+    "id": "comp-redes-6"
+  },
+  {
+    "nro": 7,
+    "bloque": "Bloque 1 · Fundamentos y capa física",
+    "texto": "La característica que prioriza voz o videoconferencia por encima de las descargas cuando hay congestión es la ____.",
+    "respuesta": "calidad de servicio",
+    "variantes": "QoS|calidad del servicio|quality of service",
+    "pista": "Se abrevia con tres letras.",
+    "explicacion": "QoS clasifica y prioriza paquetes sensibles al retardo y al jitter sobre el tráfico elástico.",
+    "id": "comp-redes-7"
+  },
+  {
+    "nro": 8,
+    "bloque": "Bloque 1 · Fundamentos y capa física",
+    "texto": "La topología global de Internet es una jerarquía interconectada de ____ administrados por ISP de distintos niveles.",
+    "respuesta": "sistemas autónomos",
+    "variantes": "sistema autónomo|sistemas autonomos|AS|autonomous systems",
+    "pista": "Se abrevian con dos letras y se interconectan mediante peering y tránsito.",
+    "explicacion": "Cada ISP gestiona uno o más sistemas autónomos (AS) que se conectan entre sí de forma jerárquica.",
+    "id": "comp-redes-8"
+  },
+  {
+    "nro": 9,
+    "bloque": "Bloque 1 · Fundamentos y capa física",
+    "texto": "En una red ____ cada nodo puede actuar como cliente y servidor a la vez, sin un servidor central dedicado.",
+    "respuesta": "P2P",
+    "variantes": "peer-to-peer|peer to peer|par a par",
+    "pista": "Se opone al modelo cliente-servidor.",
+    "explicacion": "Mientras cliente-servidor centraliza recursos, P2P distribuye los roles entre pares equivalentes.",
+    "id": "comp-redes-9"
+  },
+  {
+    "nro": 10,
+    "bloque": "Bloque 1 · Fundamentos y capa física",
+    "texto": "El coaxial en banda ____ divide el espectro en múltiples canales analógicos simultáneos, como ocurre con DOCSIS.",
+    "respuesta": "ancha",
+    "variantes": "banda ancha|ancho",
+    "pista": "El de banda base usa todo el canal para una sola señal digital.",
+    "explicacion": "Banda ancha emplea multiplexación por división de frecuencia para hacer convivir TV, voz y datos.",
+    "id": "comp-redes-10"
+  },
+  {
+    "nro": 11,
+    "bloque": "Bloque 1 · Fundamentos y capa física",
+    "texto": "Para unir dos switches antiguos sin Auto-MDI-X hay que usar un cable ____: T568A en un extremo y T568B en el otro.",
+    "respuesta": "cruzado",
+    "variantes": "cable cruzado|crossover",
+    "pista": "Hay que cruzar los pares de transmisión y recepción.",
+    "explicacion": "Dispositivos del mismo tipo requieren cruzar TX y RX (pines 1-2 con 3-6) cuando no hay Auto-MDI-X.",
+    "id": "comp-redes-11"
+  },
+  {
+    "nro": 12,
+    "bloque": "Bloque 1 · Fundamentos y capa física",
+    "texto": "Si se destrenzan más de ~1,3 cm los pares al armar un RJ-45, se pierde la cancelación electromagnética y sube la ____.",
+    "respuesta": "diafonía",
+    "variantes": "diafonia|crosstalk",
+    "pista": "Es el mismo problema que intenta evitar el trenzado del cable.",
+    "explicacion": "El trenzado equilibra la exposición al ruido en ambos hilos para que la señal diferencial cancele la interferencia.",
+    "id": "comp-redes-12"
+  },
+  {
+    "nro": 13,
+    "bloque": "Bloque 2 · Enlace y redes LAN",
+    "texto": "En bit stuffing, el emisor inserta un bit ____ después de cinco unos seguidos para no confundir los datos con la bandera 01111110.",
+    "respuesta": "0",
+    "variantes": "cero|bit 0|un cero",
+    "pista": "Es el valor opuesto al de la secuencia que se quiere evitar.",
+    "explicacion": "En HDLC, el bit 0 insertado evita que aparezca accidentalmente la secuencia de bandera dentro del payload.",
+    "id": "comp-redes-13"
+  },
+  {
+    "nro": 14,
+    "bloque": "Bloque 2 · Enlace y redes LAN",
+    "texto": "A diferencia del hub, el switch crea un dominio de colisión ____ por cada puerto.",
+    "respuesta": "independiente",
+    "variantes": "por puerto|separado|distinto|individual|independiente por puerto",
+    "pista": "Se dice que el switch microsegmenta la red.",
+    "explicacion": "El hub repele señales en capa 1 y comparte un dominio de colisión; el switch conmuta por MAC en capa 2.",
+    "id": "comp-redes-14"
+  },
+  {
+    "nro": 15,
+    "bloque": "Bloque 2 · Enlace y redes LAN",
+    "texto": "ARP resuelve una dirección IPv4 a su dirección ____ dentro de la misma red local.",
+    "respuesta": "MAC",
+    "variantes": "dirección mac|direccion mac|física|fisica|mac address",
+    "pista": "Es la dirección de 48 bits grabada en la placa de red.",
+    "explicacion": "ARP usa broadcast para preguntar y unicast para responder con la MAC del dueño de la IP.",
+    "id": "comp-redes-15"
+  },
+  {
+    "nro": 16,
+    "bloque": "Bloque 2 · Enlace y redes LAN",
+    "texto": "ARP es vulnerable al envenenamiento de caché porque es un protocolo sin estado ni ____.",
+    "respuesta": "autenticación",
+    "variantes": "autenticacion|autenticidad|autenticación de origen",
+    "pista": "Los hosts aceptan respuestas sin verificar quién las envió realmente.",
+    "explicacion": "Sin autenticación, un atacante puede asociar su propia MAC a la IP del gateway.",
+    "id": "comp-redes-16"
+  },
+  {
+    "nro": 17,
+    "bloque": "Bloque 2 · Enlace y redes LAN",
+    "texto": "La trama Ethernet mínima de 64 bytes garantiza que el emisor siga transmitiendo durante el ____ y pueda detectar una colisión.",
+    "respuesta": "slot time",
+    "variantes": "tiempo de ranura|slot|slot time|slot time máximo",
+    "pista": "Está relacionado con el tiempo máximo de ida y vuelta en CSMA/CD.",
+    "explicacion": "Si la trama terminara antes de volver la señal de colisión, el emisor creería que transmitió sin errores.",
+    "id": "comp-redes-17"
+  },
+  {
+    "nro": 18,
+    "bloque": "Bloque 2 · Enlace y redes LAN",
+    "texto": "En ____ el receptor descarta toda trama posterior a una errónea; en Selective Repeat guarda las válidas fuera de orden.",
+    "respuesta": "Go-Back-N",
+    "variantes": "go back n|retroceso n|gobackn|go back n",
+    "pista": "Su nombre sugiere 'retroceder N'.",
+    "explicacion": "Selective Repeat retransmite solo la trama fallida, a costa de más buffer y complejidad.",
+    "id": "comp-redes-18"
+  },
+  {
+    "nro": 19,
+    "bloque": "Bloque 2 · Enlace y redes LAN",
+    "texto": "Con n = 3 bits para numerar tramas, el tamaño máximo de ventana en Selective Repeat es ____.",
+    "respuesta": "4",
+    "variantes": "cuatro|2^(n-1)|2 n-1",
+    "pista": "Es la mitad del espacio de secuencia; en Go-Back-N sería 7.",
+    "explicacion": "Selective Repeat usa 2^(n-1) para evitar solapamientos entre tramas nuevas y retransmisiones.",
+    "id": "comp-redes-19"
+  },
+  {
+    "nro": 20,
+    "bloque": "Bloque 2 · Enlace y redes LAN",
+    "texto": "Wi-Fi usa un servicio de enlace no orientado a conexión ____ confirmación por trama, debido a la alta tasa de errores del medio.",
+    "respuesta": "con",
+    "variantes": "con confirmación|con confirmacion|con ACK|con ack",
+    "pista": "A diferencia del Ethernet cableado, aquí conviene confirmar cada trama.",
+    "explicacion": "Esperar hasta TCP para detectar pérdidas sería demasiado lento en un enlace inalámbrico.",
+    "id": "comp-redes-20"
+  },
+  {
+    "nro": 21,
+    "bloque": "Bloque 2 · Enlace y redes LAN",
+    "texto": "CRC se calcula mediante división de polinomios en aritmética módulo 2, es decir, con operaciones ____.",
+    "respuesta": "XOR",
+    "variantes": "xor|or exclusivo|ou exclusivo",
+    "pista": "Es la operación binaria que da 1 cuando los bits son distintos.",
+    "explicacion": "Un generador que contiene el factor (x+1) detecta cualquier cantidad impar de bits erróneos.",
+    "id": "comp-redes-21"
+  },
+  {
+    "nro": 22,
+    "bloque": "Bloque 2 · Enlace y redes LAN",
+    "texto": "ALOHA puro alcanza una eficiencia máxima del 18,4%; en cambio, ALOHA ranurado llega al ____.",
+    "respuesta": "36,8%",
+    "variantes": "36.8%|0,368|0.368|36,8|368",
+    "pista": "Al sincronizar el inicio de las transmisiones se duplica el rendimiento.",
+    "explicacion": "Las ranuras reducen a la mitad la ventana de colisión y duplican la eficiencia máxima.",
+    "id": "comp-redes-22"
+  },
+  {
+    "nro": 23,
+    "bloque": "Bloque 2 · Enlace y redes LAN",
+    "texto": "Un switch no bloqueante de 24 puertos a 1 Gbps necesita una capacidad interna de conmutación de al menos ____ Gbps.",
+    "respuesta": "48",
+    "variantes": "48 Gbps|cuarenta y ocho",
+    "pista": "Multiplicá puertos por velocidad y por 2 (full-duplex).",
+    "explicacion": "24 × 1 Gbps × 2 = 48 Gbps para soportar tráfico simultáneo en todos los puertos.",
+    "id": "comp-redes-23"
+  },
+  {
+    "nro": 24,
+    "bloque": "Bloque 2 · Enlace y redes LAN",
+    "texto": "Un host 192.168.1.10/24 que envía un paquete a 8.8.8.8 emite una consulta ARP pidiendo la MAC de su ____.",
+    "respuesta": "puerta de enlace",
+    "variantes": "gateway|default gateway|router|enrutador|puerta de enlace predeterminada",
+    "pista": "ARP no atraviesa routers: el destino está fuera de la subred local.",
+    "explicacion": "El host necesita la MAC del router de salida para entregarle el paquete.",
+    "id": "comp-redes-24"
+  },
+  {
+    "nro": 25,
+    "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+    "texto": "IPv4 es no orientado a conexión y de ____: no garantiza entrega, orden ni ausencia de duplicados.",
+    "respuesta": "mejor esfuerzo",
+    "variantes": "best effort|best-effort|mejor esfuerzo",
+    "pista": "La confiabilidad, el orden y el control de flujo los aporta TCP.",
+    "explicacion": "IP ofrece un servicio sin conexión y verifica errores solo en su cabecera.",
+    "id": "comp-redes-25"
+  },
+  {
+    "nro": 26,
+    "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+    "texto": "Al agotarse el TTL de un datagrama, el router lo descarta y envía al emisor un mensaje ICMP ____ (Tipo 11).",
+    "respuesta": "Time Exceeded",
+    "variantes": "tiempo excedido|time exceeded|icmp time exceeded|tiempo superado",
+    "pista": "Es el mensaje en el que se basa traceroute.",
+    "explicacion": "Al llegar a 0 se descarta el paquete para evitar bucles infinitos y se notifica con ICMP Tipo 11.",
+    "id": "comp-redes-26"
+  },
+  {
+    "nro": 27,
+    "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+    "texto": "Si DF = 1 y el paquete supera el MTU de salida, el router lo descarta y responde Destination Unreachable con código ____.",
+    "respuesta": "4",
+    "variantes": "codigo 4|fragmentación necesaria|fragmentacion necesaria",
+    "pista": "Significa que haría falta fragmentar, pero no está permitido.",
+    "explicacion": "Este mecanismo es la base de Path MTU Discovery.",
+    "id": "comp-redes-27"
+  },
+  {
+    "nro": 28,
+    "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+    "texto": "Con MTU 1500 y 20 bytes de cabecera IP, el primer fragmento de un datagrama de 2020 bytes transporta ____ bytes de datos.",
+    "respuesta": "1480",
+    "variantes": "mil cuatrocientos ochenta",
+    "pista": "Debe ser múltiplo de 8 y caber en el MTU junto con la cabecera.",
+    "explicacion": "Los 520 bytes restantes viajan en el segundo fragmento con offset 1480 / 8 = 185.",
+    "id": "comp-redes-28"
+  },
+  {
+    "nro": 29,
+    "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+    "texto": "Cada router recalcula el Header Checksum de IPv4 porque el campo ____ se decrementa en cada salto.",
+    "respuesta": "TTL",
+    "variantes": "ttl|time to live|tiempo de vida",
+    "pista": "Es el campo que evita los bucles infinitos.",
+    "explicacion": "El checksum cubre toda la cabecera, así que al cambiar el TTL cambia su valor.",
+    "id": "comp-redes-29"
+  },
+  {
+    "nro": 30,
+    "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+    "texto": "RIP intercambia distancias con sus vecinos; OSPF conoce la topología completa del área y calcula rutas con el algoritmo de ____.",
+    "respuesta": "Dijkstra",
+    "variantes": "dijkstra|algoritmo de dijkstra",
+    "pista": "Es el algoritmo clásico de los protocolos de estado de enlace.",
+    "explicacion": "Esa visión global permite a OSPF converger más rápido y escalar mejor que RIP.",
+    "id": "comp-redes-30"
+  },
+  {
+    "nro": 31,
+    "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+    "texto": "La dirección 129.47.129.254 pertenece a la clase ____ del direccionamiento classful y usa máscara /16.",
+    "respuesta": "B",
+    "variantes": "clase b|b|clase B",
+    "pista": "El primer octeto cae entre 128 y 191.",
+    "explicacion": "Los bits iniciales 10 corresponden a clase B, con máscara por defecto 255.255.0.0.",
+    "id": "comp-redes-31"
+  },
+  {
+    "nro": 32,
+    "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+    "texto": "La dirección 198.101.6.55/28 pertenece a la subred 198.101.6.____.",
+    "respuesta": "48",
+    "variantes": ".48|48/28",
+    "pista": "Los bloques avanzan de 16 en 16: 0, 16, 32, 48…",
+    "explicacion": "El bloque 48-63 termina en broadcast 198.101.6.63.",
+    "id": "comp-redes-32"
+  },
+  {
+    "nro": 33,
+    "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+    "texto": "Para obtener al menos 5 subredes con 20 hosts utilizables cada una desde un /24, la máscara adecuada es ____.",
+    "respuesta": "/27",
+    "variantes": "255.255.255.224|/27|27",
+    "pista": "Necesitás 3 bits para subred y 5 para hosts.",
+    "explicacion": "/27 da 8 subredes de 30 hosts útiles (2^5 - 2).",
+    "id": "comp-redes-33"
+  },
+  {
+    "nro": 34,
+    "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+    "texto": "Para 10 enlaces punto a punto con solo 2 IPs utilizables por subred conviene aplicar máscara ____.",
+    "respuesta": "/30",
+    "variantes": "255.255.255.252|/30|30",
+    "pista": "Con 2 bits de host se obtienen exactamente 2 IPs útiles.",
+    "explicacion": "/30 genera 64 subredes, suficientes para los 10 vecinos del caso.",
+    "id": "comp-redes-34"
+  },
+  {
+    "nro": 35,
+    "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+    "texto": "Aplicando VLSM sobre 192.168.0.0/24, el área que necesita 21 IPs (20 hosts + gateway) requiere el prefijo ____.",
+    "respuesta": "/27",
+    "variantes": "255.255.255.224|/27|27",
+    "pista": "Buscá el prefijo que dé al menos 21 direcciones utilizables.",
+    "explicacion": "/27 brinda 30 IPs útiles; el área de 6 IPs se resuelve con /29.",
+    "id": "comp-redes-35"
+  },
+  {
+    "nro": 36,
+    "bloque": "Bloque 3 · Red, IPv4 y subnetting",
+    "texto": "Dos subredes /25 distintas solo pueden hacerse ping entre sí si hay un ____ con una interfaz en cada red.",
+    "respuesta": "router",
+    "variantes": "enrutador|switch de capa 3|switch multinivel|gateway",
+    "pista": "Un switch de capa 2 no une subredes lógicas diferentes.",
+    "explicacion": "La comunicación entre subredes requiere enrutamiento de capa 3.",
+    "id": "comp-redes-36"
+  },
+  {
+    "nro": 37,
+    "bloque": "Bloque 4 · Transporte y diagnóstico",
+    "texto": "UDP agrega sobre IP la ____ y demultiplexación mediante números de puerto para entregar datos al proceso correcto.",
+    "respuesta": "multiplexación",
+    "variantes": "multiplexacion|multiplexing|multiplexación y demultiplexación",
+    "pista": "Es el mecanismo que identifica a la aplicación destino dentro del host.",
+    "explicacion": "UDP usa una cabecera de 8 bytes con puertos y checksum; IP solo entrega paquetes entre hosts.",
+    "id": "comp-redes-37"
+  },
+  {
+    "nro": 38,
+    "bloque": "Bloque 4 · Transporte y diagnóstico",
+    "texto": "Voz sobre IP, videollamadas, juegos online y consultas DNS breves suelen usar ____ para priorizar la baja latencia.",
+    "respuesta": "UDP",
+    "variantes": "udp",
+    "pista": "Retransmitir un paquete de voz atrasado perjudica más que perderlo.",
+    "explicacion": "En tiempo real prima la fluidez; TCP agregaría retardos por retransmisión y control de congestión.",
+    "id": "comp-redes-38"
+  },
+  {
+    "nro": 39,
+    "bloque": "Bloque 4 · Transporte y diagnóstico",
+    "texto": "TCP reordena los segmentos usando sus números de ____; UDP los entrega tal como llegan.",
+    "respuesta": "secuencia",
+    "variantes": "números de secuencia|numeros de secuencia|sequence",
+    "pista": "UDP no mantiene estado ni lleva esos números.",
+    "explicacion": "El reordenamiento y el manejo de jitter en UDP quedan a cargo de la aplicación.",
+    "id": "comp-redes-39"
+  },
+  {
+    "nro": 40,
+    "bloque": "Bloque 4 · Transporte y diagnóstico",
+    "texto": "El control de ____ de TCP evita desbordar el buffer del receptor usando la ventana anunciada rwnd.",
+    "respuesta": "flujo",
+    "variantes": "control de flujo|flow control|flujo",
+    "pista": "El control de congestión, en cambio, ajusta cwnd para no saturar la red.",
+    "explicacion": "El emisor envía como máximo min(rwnd, cwnd) para respetar receptor y red.",
+    "id": "comp-redes-40"
+  },
+  {
+    "nro": 41,
+    "bloque": "Bloque 4 · Transporte y diagnóstico",
+    "texto": "Durante Slow Start la ventana de congestión crece de forma ____, duplicándose en cada RTT hasta ssthresh.",
+    "respuesta": "exponencial",
+    "variantes": "exponencial|exponential|forma exponencial",
+    "pista": "Después de ssthresh pasa a un crecimiento lineal.",
+    "explicacion": "Cada ACK incrementa cwnd en un segmento, lo que duplica la ventana por RTT.",
+    "id": "comp-redes-41"
+  },
+  {
+    "nro": 42,
+    "bloque": "Bloque 4 · Transporte y diagnóstico",
+    "texto": "Los 65.515 bytes de carga útil máxima de IPv4 surgen de restar ____ bytes de cabecera a los 65.535 del datagrama.",
+    "respuesta": "20",
+    "variantes": "veinte",
+    "pista": "Es el tamaño de la cabecera IPv4 mínima, sin opciones.",
+    "explicacion": "Si además se restan 20 bytes de cabecera TCP, el MSS teórico queda en 65.495.",
+    "id": "comp-redes-42"
+  },
+  {
+    "nro": 43,
+    "bloque": "Bloque 4 · Transporte y diagnóstico",
+    "texto": "El puerto 25/TCP corresponde a ____, mientras que DHCP usa los puertos 67 y 68 sobre UDP.",
+    "respuesta": "SMTP",
+    "variantes": "smtp|correo electrónico|correo electronico",
+    "pista": "Es el protocolo clásico de envío de correo.",
+    "explicacion": "La asociación 25/UDP con DHCP es la incorrecta: DHCP no usa el puerto 25.",
+    "id": "comp-redes-43"
+  },
+  {
+    "nro": 44,
+    "bloque": "Bloque 4 · Transporte y diagnóstico",
+    "texto": "El modificador de netstat que muestra conexiones activas y puertos en estado LISTENING es ____.",
+    "respuesta": "-a",
+    "variantes": "a|netstat -a|-a",
+    "pista": "No lo confundas con netstat -r, que muestra la tabla de rutas.",
+    "explicacion": "netstat -a permite auditar los servicios expuestos en el equipo.",
+    "id": "comp-redes-44"
+  },
+  {
+    "nro": 45,
+    "bloque": "Bloque 4 · Transporte y diagnóstico",
+    "texto": "Un incremento acelerado de segmentos TCP retransmitidos en netstat -s indica pérdida de paquetes, congestión o problemas de ____.",
+    "respuesta": "MTU",
+    "variantes": "mtu|fragmentación|fragmentacion|fragmentación de paquetes",
+    "pista": "Piensá en paquetes que no caben en el enlace y deben dividirse.",
+    "explicacion": "Las retransmisiones activan el control de congestión, reducen cwnd y degradan el rendimiento.",
+    "id": "comp-redes-45"
+  }
+];
+
+
+  /* ========================================================================
+     4c. Banco incluido: Ingeniería de Software
      ======================================================================== */
 
   const BANCO_INGENIERIA = {
@@ -3802,7 +4946,7 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; }
 
 
   /* ========================================================================
-     4c. Banco incluido: Calidad del software · Completar
+     4d. Banco incluido: Calidad del software · Completar
      ======================================================================== */
 
   const BANCO_CALIDAD = {
@@ -5939,6 +7083,17 @@ d) Trabajar en una sola rama para siempre
       guiaResultado: null,
       progreso: Object.assign({}, safeGet(K.tp7Progreso, {}) || {})
     },
+    completar: {
+      filtro: '__todos__',
+      indice: 0,
+      respuesta: '',
+      resultado: null,
+      pista: false,
+      solucion: false,
+      finalizado: false,
+      progreso: Object.assign({}, safeGet(K.redesProgreso, {}) || {})
+    },
+    _origenEstudio: null,
     _ultimaPantalla: null,
     _ultimaPregunta: null,
     _foco: null,
@@ -5973,7 +7128,30 @@ d) Trabajar en una sola rama para siempre
     safeSet(K.seedIngenieria, 1, true);
   }
 
+  /* El banco de Redes se agrega una sola vez y puede eliminarse sin que vuelva. */
+  function sembrarBancoRedes() {
+    if (safeGet(K.seedRedes, false)) return;
+    const yaExiste = state.bancos.some(
+      (b) => b.id === 'b_redes_comunicaciones' || b.nombre === BANCO_REDES.nombre
+    );
+    if (!yaExiste) {
+      const banco = normalizarBancos([{
+        id: 'b_redes_comunicaciones',
+        nombre: BANCO_REDES.nombre,
+        creado: new Date().toISOString(),
+        dificiles: [],
+        preguntas: BANCO_REDES.preguntas.map((p) => ({ ...p, opciones: [...p.opciones] }))
+      }])[0];
+      if (banco) {
+        state.bancos.push(banco);
+        safeSet(K.bancos, state.bancos, true);
+      }
+    }
+    safeSet(K.seedRedes, 1, true);
+  }
+
   sembrarBancoIngenieria();
+  sembrarBancoRedes();
 
   if (state.bancos.length) {
     state.bancoActualId = state.bancos[0].id;
@@ -6301,6 +7479,8 @@ d) Trabajar en una sola rama para siempre
       case 'actividades': html = vistaActividades(); break;
       case 'sql': html = vistaBaseDatos(); break;
       case 'tp7': html = vistaTp7(); break;
+      case 'redes': html = vistaRedes(); break;
+      case 'completar': html = vistaCompletar(); break;
       case 'estudiar': html = vistaEstudiar(); break;
       case 'examen': html = vistaExamen(); break;
       case 'resultados': html = vistaResultados(); break;
@@ -6346,6 +7526,8 @@ d) Trabajar en una sola rama para siempre
     const mapa = {
       inicio: 'inicio',
       estudiar: 'estudiar',
+      redes: null,
+      completar: null,
       actividades: 'actividades',
       sql: 'sql',
       tp7: 'tp7',
@@ -6366,9 +7548,11 @@ d) Trabajar en una sola rama para siempre
       ? 'sql'
       : state.pantalla === 'tp7'
         ? 'tp7'
-        : ['estudiar', 'actividades', 'bancos', 'preguntas', 'carga'].includes(state.pantalla)
-          ? 'estudiar'
-          : null;
+        : ['redes', 'completar'].includes(state.pantalla) || (state.pantalla === 'estudiar' && state._origenEstudio === 'redes')
+          ? 'redes'
+          : ['estudiar', 'actividades', 'bancos', 'preguntas', 'carga'].includes(state.pantalla)
+            ? 'estudiar'
+            : null;
     $$('.sidebar-item').forEach((b) => {
       if (b.dataset.nav === materia) b.setAttribute('aria-current', 'page');
       else b.removeAttribute('aria-current');
@@ -8796,6 +9980,336 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
 
 
   /* ========================================================================
+     12e. Redes y Comunicaciones · MC y ejercicios para completar
+     ======================================================================== */
+
+  const BLOQUES_REDES_COMPLETAR = [...new Set(COMPLETAR_REDES.map((e) => e.bloque))];
+
+  function bancoRedes() {
+    return bancoPorId('b_redes_comunicaciones')
+      || state.bancos.find((b) => b.nombre === BANCO_REDES.nombre)
+      || null;
+  }
+
+  function itemsCompletar(filtro = '__todos__') {
+    return COMPLETAR_REDES.filter((e) => filtro === '__todos__' || e.bloque === filtro);
+  }
+
+  function esRespuestaCompletar(valor, item) {
+    const normal = normalizarActividadTexto(valor);
+    if (!normal) return false;
+    const sinArticulo = normal.replace(/^(el|la|los|las|un|una)\s+/, '').trim();
+    const compacto = (s) => s.replace(/\s+/g, '');
+    const aceptadas = [item.respuesta, ...String(item.variantes || '').split('|')]
+      .map(normalizarActividadTexto)
+      .filter(Boolean);
+    return aceptadas.some((a) =>
+      normal === a
+      || sinArticulo === a
+      || compacto(normal) === compacto(a)
+      || (a.length >= 4 && (normal.includes(a) || compacto(normal).includes(compacto(a))))
+    );
+  }
+
+  function htmlCompletarTexto(texto, resuelto) {
+    return String(texto).split('____').map((parte, i) =>
+      (i ? `<span class="completar-espacio${resuelto ? ' resuelto' : ''}">____</span>` : '') + renderInline(parte)
+    ).join('');
+  }
+
+  function guardarProgresoCompletar() {
+    safeSet(K.redesProgreso, state.completar.progreso, true);
+  }
+
+  function capturarRespuestaCompletar() {
+    const input = document.getElementById('completar-respuesta');
+    if (input) state.completar.respuesta = input.value;
+  }
+
+  function iniciarCompletar(filtro = '__todos__') {
+    const items = itemsCompletar(filtro);
+    if (!items.length) {
+      toast('No hay ejercicios en ese bloque.', 'error');
+      return;
+    }
+    const previo = state.completar.progreso[items[0].id];
+    Object.assign(state.completar, {
+      filtro,
+      indice: 0,
+      respuesta: previo ? previo.valor : '',
+      resultado: previo || null,
+      pista: false,
+      solucion: false,
+      finalizado: false
+    });
+    state.pantalla = 'completar';
+    render({ focus: '#completar-respuesta' });
+  }
+
+  function irCompletar(indice) {
+    const c = state.completar;
+    const items = itemsCompletar(c.filtro);
+    if (!items.length) return;
+    capturarRespuestaCompletar();
+    c.indice = Math.max(0, Math.min(items.length - 1, Number(indice) || 0));
+    const previo = c.progreso[items[c.indice].id];
+    c.resultado = previo || null;
+    c.respuesta = previo ? previo.valor : '';
+    c.pista = false;
+    c.solucion = false;
+    c.finalizado = false;
+    render({ focus: '#completar-respuesta' });
+  }
+
+  function comprobarCompletar() {
+    const c = state.completar;
+    const item = itemsCompletar(c.filtro)[c.indice];
+    if (!item) return;
+    const input = document.getElementById('completar-respuesta');
+    const valor = String(input?.value || c.respuesta || '').trim();
+    if (!valor) {
+      toast('Escribí algo antes de comprobar.', 'error');
+      input?.focus();
+      return;
+    }
+    const acierto = esRespuestaCompletar(valor, item);
+    c.respuesta = valor;
+    c.resultado = { valor, acierto };
+    c.progreso[item.id] = { valor, acierto };
+    c.pista = false;
+    c.solucion = false;
+    guardarProgresoCompletar();
+    render({ focus: '#feedback-actividad' });
+    anunciar(acierto ? 'Respuesta correcta.' : `La respuesta correcta es ${item.respuesta}.`);
+  }
+
+  function alternarPistaCompletar() {
+    capturarRespuestaCompletar();
+    state.completar.pista = !state.completar.pista;
+    render({ focus: '#completar-pista' });
+  }
+
+  function alternarSolucionCompletar() {
+    capturarRespuestaCompletar();
+    state.completar.solucion = !state.completar.solucion;
+    render({ focus: '#completar-solucion' });
+  }
+
+  function repasarCompletar() {
+    const c = state.completar;
+    const items = itemsCompletar(c.filtro);
+    const indice = items.findIndex((e) => !c.progreso[e.id]?.acierto);
+    if (indice < 0) {
+      toast('Tenés todos los ejercicios de este filtro correctos.', 'info');
+      return;
+    }
+    irCompletar(indice);
+  }
+
+  async function reiniciarProgresoCompletar() {
+    const ok = await confirmar({
+      titulo: 'Reiniciar progreso de Completar',
+      mensaje: 'Se borrarán las respuestas guardadas de los 45 ejercicios de Redes. Los bancos, el historial y las demás materias no se tocan.',
+      textoOk: 'Reiniciar',
+      peligro: true
+    });
+    if (!ok) return;
+    state.completar.progreso = {};
+    guardarProgresoCompletar();
+    state.completar.resultado = null;
+    state.completar.respuesta = '';
+    state.completar.pista = false;
+    state.completar.solucion = false;
+    state.completar.finalizado = false;
+    render({ focus: '#titulo-pantalla' });
+    toast('Progreso reiniciado.', 'ok');
+  }
+
+  function resumenCompletar() {
+    const c = state.completar;
+    const items = itemsCompletar(c.filtro);
+    const resultados = items.map((e) => c.progreso[e.id]).filter(Boolean);
+    const aciertos = resultados.filter((r) => r.acierto).length;
+    const pct = items.length ? Math.round((aciertos / items.length) * 100) : 0;
+    return `
+      <section class="pantalla" aria-labelledby="titulo-pantalla">
+        <div class="pantalla-cabecera">
+          <button type="button" class="btn btn-fantasma btn-chico" data-accion="redes-menu">← Redes y Comunicaciones</button>
+          <p class="eyebrow">Completar · resumen</p>
+          <h1 class="titulo-pagina" id="titulo-pantalla" tabindex="-1">Ronda terminada</h1>
+          <p class="subtitulo">Respondiste ${resultados.length} de ${items.length} ejercicios con ${aciertos} aciertos (${pct}%).</p>
+        </div>
+        ${htmlActividadProgreso(aciertos, items.length, 'Aciertos')}
+        <div class="tarjeta actividad-panel">
+          <div class="fila">
+            <button type="button" class="btn btn-primario" data-accion="comp-repasar">Repasar los fallados</button>
+            <button type="button" class="btn" data-accion="comp-repetir">Repetir esta ronda</button>
+            <button type="button" class="btn btn-fantasma" data-accion="redes-menu">Volver a Redes</button>
+          </div>
+        </div>
+      </section>`;
+  }
+
+  function vistaCompletar() {
+    const c = state.completar;
+    const items = itemsCompletar(c.filtro);
+    if (!items.length) return vistaRedes();
+    if (c.finalizado) return resumenCompletar();
+
+    const item = items[Math.min(c.indice, items.length - 1)];
+    const resultado = c.resultado;
+    const resuelto = Boolean(c.progreso[item.id]);
+    const esUltimo = c.indice === items.length - 1;
+    const filtros = [
+      '<button type="button" class="btn btn-chico" data-accion="comp-filtro" data-bloque="__todos__">Todos (45)</button>',
+      ...BLOQUES_REDES_COMPLETAR.map((b) => `
+        <button type="button" class="btn btn-chico${c.filtro === b ? ' btn-primario' : ''}" data-accion="comp-filtro" data-bloque="${escapeHtml(b)}">${escapeHtml(b.split(' · ')[0])} (${itemsCompletar(b).length})</button>`)
+    ].join('');
+    const mapa = items.map((e, i) => {
+      const estado = c.progreso[e.id] ? (c.progreso[e.id].acierto ? 'ok' : 'mal') : '';
+      return `<button type="button" class="btn btn-chico" data-accion="comp-ir" data-i="${i}" data-estado="${estado}" aria-current="${i === c.indice}" aria-label="Ejercicio ${e.nro}${estado === 'ok' ? ', correcto' : estado === 'mal' ? ', incorrecto' : ''}">${e.nro}</button>`;
+    }).join('');
+
+    return `
+      <section class="pantalla" aria-labelledby="titulo-pantalla">
+        <div class="pantalla-cabecera">
+          <button type="button" class="btn btn-fantasma btn-chico" data-accion="redes-menu">← Redes y Comunicaciones</button>
+          <p class="eyebrow">Completar · ${escapeHtml(c.filtro === '__todos__' ? 'todos los bloques' : c.filtro)}</p>
+          <h1 class="titulo-pagina" id="titulo-pantalla" tabindex="-1">Completar espacios</h1>
+          <p class="subtitulo">Leé cada frase y escribí el término o la cifra que falta en el espacio. Podés pedir una pista; la corrección acepta sinónimos y variantes sin tildes.</p>
+        </div>
+
+        ${htmlActividadProgreso(c.indice + 1, items.length, 'Ejercicio')}
+
+        <div class="completar-grid">
+          <div class="tarjeta actividad-panel">
+            <div class="actividad-meta">
+              <span class="badge">#${item.nro}</span>
+              <span class="badge badge-info">${escapeHtml(item.bloque)}</span>
+              <span class="badge badge-gold">${resuelto ? 'Ya respondido' : 'Sin responder'}</span>
+            </div>
+
+            <h2 class="actividad-enunciado">${htmlCompletarTexto(item.texto, Boolean(resultado?.acierto))}</h2>
+
+            ${resultado ? `
+              <div class="alerta ${resultado.acierto ? 'alerta-ok' : 'alerta-error'} actividad-feedback" id="feedback-actividad" tabindex="-1" role="status">
+                <span class="alerta-icono" aria-hidden="true">${resultado.acierto ? '✓' : '✕'}</span>
+                <div>
+                  <strong>${resultado.acierto ? '¡Correcto!' : 'No es esa respuesta.'}</strong>
+                  ${resultado.acierto
+                    ? ` Escribiste <strong>${escapeHtml(resultado.valor)}</strong>.`
+                    : ` La respuesta esperada es <strong>${escapeHtml(item.respuesta)}</strong>${item.variantes ? ` (también: ${escapeHtml(item.variantes.split('|').slice(0, 3).join(', '))})` : ''}.`}
+                  ${item.explicacion ? `<div class="explicacion mt-3"><p class="explicacion-titulo">¿Por qué?</p><p>${renderMarkdown(item.explicacion)}</p></div>` : ''}
+                </div>
+              </div>
+              <div class="fila mt-3">
+                <button type="button" class="btn btn-primario" data-accion="${esUltimo ? 'comp-finalizar' : 'comp-siguiente'}">${esUltimo ? 'Ver resumen' : 'Siguiente →'}</button>
+                <button type="button" class="btn" data-accion="comp-anterior">← Anterior</button>
+                <button type="button" class="btn btn-fantasma" data-accion="comp-intentar">Intentar de nuevo</button>
+              </div>` : `
+              ${c.pista ? `
+                <div class="alerta alerta-info actividad-feedback" id="completar-pista" role="note">
+                  <span class="alerta-icono" aria-hidden="true">💡</span>
+                  <div><strong>Pista:</strong> ${escapeHtml(item.pista)}</div>
+                </div>` : ''}
+              ${c.solucion ? `
+                <div class="alerta alerta-warn actividad-feedback" id="completar-solucion" role="note">
+                  <span class="alerta-icono" aria-hidden="true">✓</span>
+                  <div>La respuesta es <strong>${escapeHtml(item.respuesta)}</strong>.${item.explicacion ? ` ${renderMarkdown(item.explicacion)}` : ''}</div>
+                </div>` : ''}
+              <form id="form-completar" class="actividad-form" novalidate>
+                <div class="campo">
+                  <label for="completar-respuesta">Lo que falta en el espacio</label>
+                  <input type="text" id="completar-respuesta" name="respuesta" class="completar-respuesta" autocomplete="off" spellcheck="false" value="${escapeHtml(c.respuesta)}" placeholder="Escribí la palabra, sigla o número…">
+                  <p class="ayuda">Atajo: Enter para comprobar. Las tildes y la puntuación no importan.</p>
+                </div>
+                <div class="fila">
+                  <button type="submit" class="btn btn-primario">Comprobar</button>
+                  <button type="button" class="btn btn-chico" data-accion="comp-pista">${c.pista ? 'Ocultar pista' : 'Ver pista'}</button>
+                  <button type="button" class="btn btn-chico" data-accion="comp-solucion">${c.solucion ? 'Ocultar respuesta' : 'Ver respuesta'}</button>
+                </div>
+              </form>
+              <div class="fila mt-3">
+                <button type="button" class="btn btn-fantasma btn-chico" data-accion="comp-anterior" ${c.indice === 0 ? 'disabled' : ''}>← Anterior</button>
+                <button type="button" class="btn btn-fantasma btn-chico" data-accion="comp-siguiente" ${esUltimo ? 'disabled' : ''}>Saltar al siguiente →</button>
+              </div>`}
+          </div>
+
+          <aside class="completar-side" aria-label="Navegación de ejercicios">
+            <h2 class="seccion-titulo">Bloques</h2>
+            <div class="fila">${filtros}</div>
+            <h3 class="seccion-titulo mt-3">Ejercicios</h3>
+            <div class="completar-nav">${mapa}</div>
+            <p class="texto-xs texto-faint" id="comp-progreso">${Object.keys(c.progreso).length} de ${COMPLETAR_REDES.length} respondidos en total.</p>
+            <button type="button" class="btn btn-chico" data-accion="comp-reiniciar">Reiniciar progreso</button>
+          </aside>
+        </div>
+      </section>`;
+  }
+
+  function vistaRedes() {
+    const banco = bancoRedes();
+    const totalMC = banco ? banco.preguntas.length : 0;
+    const bloques = banco ? bloquesDeBanco(banco) : [];
+    const resueltos = Object.keys(state.completar.progreso).length;
+    const aciertos = Object.values(state.completar.progreso).filter((r) => r && r.acierto).length;
+    const intentos = state.historial.filter((a) => a.bancoId === 'b_redes_comunicaciones');
+    const mejor = intentos.length
+      ? Math.max(...intentos.map((a) => Number(a.porcentaje) || 0))
+      : null;
+
+    const filasBloques = bloques.map((b) => {
+      const cantidad = banco.preguntas.filter((p) => (p.bloque || 'Sin bloque') === b).length;
+      const ejercicios = itemsCompletar(b).length;
+      return `<div class="redes-bloque"><strong>${escapeHtml(b)}</strong><span>${cantidad} MC · ${ejercicios} completar</span></div>`;
+    }).join('');
+
+    return `
+      <section class="pantalla" aria-labelledby="titulo-pantalla">
+        <div class="pantalla-cabecera redes-hero">
+          <p class="eyebrow">Materia · TP 1 a TP 7</p>
+          <h1 class="titulo-pagina" id="titulo-pantalla" tabindex="-1">Redes y Comunicaciones</h1>
+          <p class="subtitulo">Dos formas de estudiar el mismo contenido: respondé las 45 preguntas de multiple choice con práctica, examen y repaso de errores, o completá los espacios escribiendo vos la respuesta.</p>
+          <div class="redes-hero-datos">
+            <div class="redes-hero-dato"><strong>${totalMC}</strong><span>Preguntas MC</span></div>
+            <div class="redes-hero-dato"><strong>${COMPLETAR_REDES.length}</strong><span>Para completar</span></div>
+            <div class="redes-hero-dato"><strong>${resueltos}</strong><span>Resueltos</span></div>
+            <div class="redes-hero-dato"><strong>${mejor == null ? '—' : `${mejor}%`}</strong><span>Mejor intento</span></div>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <article class="tarjeta tarjeta-destacada actividad-card">
+            <div class="tarjeta-cabecera">
+              <h2 class="redes-modo-titulo"><span class="redes-modo-icono" aria-hidden="true">☑</span>Multiple choice</h2>
+            </div>
+            <p class="tarjeta-texto">Las 45 preguntas del banco con el método de estudio de siempre: práctica con explicación inmediata, examen modelo con temporizador y repaso de los errores. Elegí cantidad, bloque y orden desde la configuración.</p>
+            ${aciertos ? `<p class="texto-xs">Ya completaste ${aciertos} de ${COMPLETAR_REDES.length} espacios correctamente.</p>` : ''}
+            <button type="button" class="btn btn-primario btn-bloque mt-4" data-accion="redes-mc" ${totalMC ? '' : 'disabled'}>Abrir multiple choice →</button>
+          </article>
+
+          <article class="tarjeta tarjeta-destacada actividad-card">
+            <div class="tarjeta-cabecera">
+              <h2 class="redes-modo-titulo"><span class="redes-modo-icono dorado" aria-hidden="true">✎</span>Completar espacios</h2>
+            </div>
+            <p class="tarjeta-texto">Cada pregunta se convierte en una frase con un espacio en blanco. Escribí el concepto, la sigla o el número, comprobá al instante y revisá la justificación. Aceptamos sinónimos y variantes.</p>
+            ${htmlActividadProgreso(aciertos, COMPLETAR_REDES.length, 'Aciertos acumulados')}
+            <button type="button" class="btn btn-primario btn-bloque" data-accion="redes-completar" data-bloque="__todos__">Empezar los 45 ejercicios →</button>
+          </article>
+        </div>
+
+        <div class="tarjeta mt-5">
+          <h2 class="seccion-titulo">Elegir un bloque para completar</h2>
+          <div class="fila mt-3">
+            ${BLOQUES_REDES_COMPLETAR.map((b) => `<button type="button" class="btn btn-chico" data-accion="redes-completar" data-bloque="${escapeHtml(b)}">${escapeHtml(b)} (${itemsCompletar(b).length})</button>`).join('')}
+          </div>
+          <div class="redes-bloques mt-4">${filasBloques}</div>
+          <p class="ayuda mt-4">Consejo del profesor: leé cada opción completa antes de marcar. Los distractores mezclan conceptos de capas vecinas o cambian detalles numéricos.</p>
+        </div>
+      </section>`;
+  }
+
+  /* ========================================================================
      13. Vista: configuración de la sesión
      ======================================================================== */
 
@@ -8852,6 +10366,7 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
     return `
       <section class="pantalla" aria-labelledby="titulo-pantalla">
         <div class="pantalla-cabecera">
+          ${state._origenEstudio === 'redes' ? '<button type="button" class="btn btn-fantasma btn-chico" data-accion="redes-menu">← Redes y Comunicaciones</button>' : ''}
           <p class="eyebrow">Sesión</p>
           <h1 class="titulo-pagina" id="titulo-pantalla" tabindex="-1">Configurar estudio</h1>
           <p class="subtitulo">Elegí cómo querés practicar. Todo se puede cambiar antes de empezar.</p>
@@ -10362,6 +11877,9 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
      ======================================================================== */
 
   function aplicarDestino(destinoFinal) {
+    if (['inicio', 'redes', 'bancos', 'sql', 'tp7', 'historial'].includes(destinoFinal)) {
+      state._origenEstudio = null;
+    }
     if (destinoFinal === 'actividades' && state.pantalla !== 'actividades') {
       state.actividad = null;
     }
@@ -10376,7 +11894,7 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
   }
 
   function ir(destino) {
-    const validas = ['inicio', 'bancos', 'preguntas', 'carga', 'actividades', 'sql', 'tp7', 'estudiar', 'examen', 'resultados', 'historial'];
+    const validas = ['inicio', 'bancos', 'preguntas', 'carga', 'actividades', 'sql', 'tp7', 'redes', 'completar', 'estudiar', 'examen', 'resultados', 'historial'];
     const destinoFinal = validas.includes(destino) ? destino : 'inicio';
 
     if (state.pantalla === 'examen' && state.sesion && destinoFinal !== 'examen') {
@@ -10413,6 +11931,7 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
     const nav = evento.target.closest('[data-nav]');
     if (nav) {
       evento.preventDefault();
+      if (nav.dataset.nav === 'estudiar') state._origenEstudio = null;
       ir(nav.dataset.nav);
       return;
     }
@@ -10424,6 +11943,67 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
     switch (accion) {
       case 'tema':
         cicloTema();
+        break;
+      case 'redes-mc': {
+        const banco = bancoRedes();
+        if (!banco) {
+          toast('El banco de Redes no está disponible.', 'error');
+          break;
+        }
+        state.bancoActualId = banco.id;
+        state.bancoEditandoId = banco.id;
+        state.prefs.bloque = '__todos__';
+        state._origenEstudio = 'redes';
+        guardarPrefs();
+        ir('estudiar');
+        break;
+      }
+      case 'redes-completar':
+        iniciarCompletar(el.dataset.bloque || '__todos__');
+        break;
+      case 'redes-menu':
+        state._origenEstudio = null;
+        ir('redes');
+        break;
+      case 'comp-filtro':
+        iniciarCompletar(el.dataset.bloque || '__todos__');
+        break;
+      case 'comp-ir':
+        irCompletar(Number(el.dataset.i));
+        break;
+      case 'comp-anterior':
+        irCompletar(state.completar.indice - 1);
+        break;
+      case 'comp-siguiente':
+        irCompletar(state.completar.indice + 1);
+        break;
+      case 'comp-finalizar':
+        capturarRespuestaCompletar();
+        state.completar.finalizado = true;
+        render({ focus: '#titulo-pantalla' });
+        break;
+      case 'comp-intentar':
+        state.completar.resultado = null;
+        state.completar.respuesta = '';
+        state.completar.pista = false;
+        state.completar.solucion = false;
+        render({ focus: '#completar-respuesta' });
+        break;
+      case 'comp-pista':
+        alternarPistaCompletar();
+        break;
+      case 'comp-solucion':
+        alternarSolucionCompletar();
+        break;
+      case 'comp-repasar':
+        state.completar.finalizado = false;
+        repasarCompletar();
+        break;
+      case 'comp-repetir':
+        iniciarCompletar(state.completar.filtro);
+        break;
+      case 'comp-reiniciar':
+        reiniciarProgresoCompletar();
         break;
       case 'archivo':
         document.getElementById('input-archivo')?.click();
@@ -10729,6 +12309,12 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
     if (form.id === 'form-calidad') {
       evento.preventDefault();
       comprobarCalidad();
+      return;
+    }
+
+    if (form.id === 'form-completar') {
+      evento.preventDefault();
+      comprobarCompletar();
       return;
     }
 
