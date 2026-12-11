@@ -23,7 +23,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cpath d='M32 12l16 20-16 20-16-20z' fill='%23ffffff'/%3E%3C/svg%3E">
   <style>
 /* ==========================================================================
@@ -2591,6 +2591,93 @@ body { letter-spacing: -0.01em; }
 @media (prefers-reduced-motion: reduce) {
   .banco-card:hover, .btn-primario:hover { transform: none !important; }
   .dominio-barra > div { transition: none; }
+}
+
+/* ==========================================================================
+   Capa profesional II · diseño sobrio y consistente
+   ========================================================================== */
+:root {
+  --primitive-night: #0a0f1c;
+  --primitive-graphite: #101828;
+  --primitive-armor: #162032;
+  --primitive-armor-elevated: #1d2a42;
+  --primitive-line: #2b3a52;
+  --primitive-line-soft: #1b2536;
+  --primitive-ink: #f1f5f9;
+  --primitive-fog: #9aa7bd;
+  --primitive-fog-deep: #73829c;
+  --primitive-indigo: #818cf8;
+  --primitive-indigo-solid: #4f46e5;
+  --primitive-indigo-deep: #4338ca;
+  --primitive-sky: #38bdf8;
+  --primitive-brass: #bfa05f;
+  --accent-ink: #a5b4fc;
+  --focus-ring: rgba(99, 102, 241, 0.45);
+  --accent-soft: rgba(99, 102, 241, 0.12);
+  --accent-line: rgba(99, 102, 241, 0.38);
+  --gold-soft: rgba(191, 160, 95, 0.12);
+  --gold-line: rgba(191, 160, 95, 0.4);
+  --sky-soft: rgba(56, 189, 248, 0.12);
+  --font-display: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+:root[data-theme="light"] {
+  --primitive-paper: #f8fafc;
+  --primitive-paper-surface: #ffffff;
+  --primitive-paper-elevated: #eef1f6;
+  --primitive-day-ink: #0f172a;
+  --primitive-day-muted: #475569;
+  --primitive-day-faint: #64748b;
+  --primitive-day-line: #dbe2ec;
+  --primitive-day-line-soft: #e8edf3;
+  --accent-ink: #4338ca;
+  --gold: #8a6d2f;
+}
+.exp-layer, .exp-tarjeta { transform: none !important; will-change: auto; }
+.exp-section { min-height: 0; padding: clamp(2.75rem, 6vw, 4.5rem) 0; }
+.exp-hero { min-height: 0; }
+.exp-biblioteca { min-height: 0; }
+.exp-biblioteca .exp-sticky { position: static; }
+.exp-orb, .exp-pista { display: none !important; }
+.exp-titulo { font-size: clamp(2.3rem, 4.5vw, 3.6rem); }
+.exp-librera { gap: 1.25rem; align-items: stretch; }
+.reveal-init { opacity: 0; transform: translateY(16px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+.reveal-init.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-init { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+.materia-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 100%;
+  height: 100%;
+  padding: 1.4rem;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--libro-color, #4f46e5);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+}
+.materia-card .btn { margin-top: auto; }
+.materia-kicker {
+  font: 600 0.68rem/1.3 var(--font-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--libro-color, #4f46e5);
+}
+.materia-titulo { font-family: var(--font-editorial); font-size: 1.45rem; line-height: 1.12; letter-spacing: -0.02em; }
+.materia-capitulos { display: grid; gap: 0.3rem; color: var(--text-muted); font-size: var(--text-small); }
+.materia-capitulos li { padding-left: 1rem; position: relative; }
+.materia-capitulos li::before { content: "—"; position: absolute; left: 0; color: var(--text-faint); }
+.materia-nota { color: var(--text-muted); font-size: var(--text-small); line-height: 1.55; }
+.revision-correcta {
+  margin-top: 0.35rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  background: var(--success-soft);
+  border: 1px solid var(--success-line);
+  color: var(--success);
+  font-size: var(--text-small);
 }
 
 @media print {
@@ -8036,6 +8123,64 @@ d) Trabajar en una sola rama para siempre
       </article>`;
   }
 
+  let revealObserver = null;
+  let revealScrollHandler = null;
+  function iniciarReveals() {
+    const elementos = $$('.reveal');
+    if (!elementos.length) return;
+    if (revealObserver) { revealObserver.disconnect(); revealObserver = null; }
+    if (revealScrollHandler) {
+      window.removeEventListener('scroll', revealScrollHandler);
+      revealScrollHandler = null;
+    }
+    if (reducido()) return;
+
+    const enViewport = (el) => {
+      const r = el.getBoundingClientRect();
+      return r.top < window.innerHeight * 0.92 && r.bottom > 0;
+    };
+    const revelar = (el) => {
+      el.classList.add('visible');
+      if (revealObserver) revealObserver.unobserve(el);
+    };
+    const pendientes = [];
+    elementos.forEach((el) => {
+      el.classList.remove('visible');
+      if (enViewport(el)) {
+        el.classList.add('visible');
+      } else {
+        el.classList.add('reveal-init');
+        pendientes.push(el);
+      }
+    });
+    if (!pendientes.length) return;
+
+    const revisar = () => {
+      let quedan = false;
+      pendientes.forEach((el) => {
+        if (el.classList.contains('visible')) return;
+        if (enViewport(el)) revelar(el);
+        else quedan = true;
+      });
+      if (!quedan && revealScrollHandler) {
+        window.removeEventListener('scroll', revealScrollHandler);
+        revealScrollHandler = null;
+      }
+    };
+    if ('IntersectionObserver' in window) {
+      revealObserver = new IntersectionObserver((entradas) => {
+        entradas.forEach((entrada) => {
+          if (entrada.isIntersecting) revelar(entrada.target);
+        });
+        revisar();
+      }, { threshold: 0.05, rootMargin: '0px 0px -6% 0px' });
+      pendientes.forEach((el) => revealObserver.observe(el));
+    }
+    revealScrollHandler = revisar;
+    window.addEventListener('scroll', revealScrollHandler, { passive: true });
+    window.setTimeout(revisar, 350);
+  }
+
   function render(opts = {}) {
     detenerReloj();
     const app = document.getElementById('app');
@@ -8095,7 +8240,7 @@ d) Trabajar en una sola rama para siempre
 
     if (state.pantalla === 'estudiar') actualizarResumenConfig();
 
-    if (state.pantalla === 'inicio') experiencia3D.iniciar();
+    if (state.pantalla === 'inicio') { experiencia3D.iniciar(); iniciarReveals(); }
     else experiencia3D.detener();
   }
 
@@ -8168,28 +8313,28 @@ d) Trabajar en una sola rama para siempre
 
   const LIBROS_EXPERIENCIA = [
     {
-      id: 'ing', color: '#6d5cf6', nav: 'estudiar',
+      id: 'ing', color: '#4f46e5', nav: 'estudiar',
       titulo: 'Ingeniería\nde Software', kicker: 'Banco · 50 preguntas',
       capitulos: ['Agilidad y entornos', 'Requisitos y modelos', 'Calidad del software'],
       cta: 'Abrir banco',
       nota: 'Práctica, examen modelo y repaso de errores con explicaciones.'
     },
     {
-      id: 'redes', color: '#1aa7a0', nav: 'redes',
+      id: 'redes', color: '#0f766e', nav: 'redes',
       titulo: 'Redes y\nComunicaciones', kicker: '45 MC + 45 para completar',
       capitulos: ['Capa física y enlace', 'IPv4, ICMP y subnetting', 'Transporte y diagnóstico'],
       cta: 'Entrar a Redes',
       nota: 'Respondé opciones o completá los espacios con tus palabras.'
     },
     {
-      id: 'sql', color: '#d8994d', nav: 'sql',
+      id: 'sql', color: '#b45309', nav: 'sql',
       titulo: 'Base de\nDatos', kicker: 'SQL Server · VENTAS',
       capitulos: ['Consultas básicas', 'JOIN y subconsultas', 'Agregaciones y filtros'],
       cta: 'Laboratorio SQL',
       nota: '23 ejercicios corregidos sobre una base real de ventas.'
     },
     {
-      id: 'tp7', color: '#c45b8f', nav: 'tp7',
+      id: 'tp7', color: '#7c3aed', nav: 'tp7',
       titulo: 'TP7\nJardinería', kicker: '23 retos guiados',
       capitulos: ['MySQL y esquema', 'Exists y correlación', 'Agregaciones con IVA'],
       cta: 'Abrir TP7',
@@ -8198,49 +8343,15 @@ d) Trabajar en una sola rama para siempre
   ];
 
   function htmlLibro(libro) {
-    const titulo = libro.titulo.split('\n').map(escapeHtml).join('<br>');
     const capitulos = libro.capitulos.map((c) => `<li>${escapeHtml(c)}</li>`).join('');
     return `
-      <div class="libro-wrap">
-        <article class="libro" data-libro style="--libro-color: ${libro.color};" tabindex="0" role="button" aria-label="Girar las páginas de ${escapeHtml(libro.titulo.replace(/\n/g, ' '))}">
-          <div class="libro-cuerpo">
-            <div class="libro-lomo" aria-hidden="true"></div>
-            <div class="hoja" data-i="0">
-              <div class="cara frente libro-cara-tapa">
-                <span class="libro-kicker">${escapeHtml(libro.kicker)}</span>
-                <span class="libro-titulo">${titulo}</span>
-                <span class="libro-kicker">Mesa de estudio · Vol. 01</span>
-              </div>
-              <div class="cara dorso libro-cara-pagina">
-                <div><h4>Índice</h4><ul>${capitulos}</ul></div>
-                <button type="button" class="btn btn-primario" data-nav="${escapeHtml(libro.nav)}">${escapeHtml(libro.cta)} →</button>
-              </div>
-            </div>
-            <div class="hoja" data-i="1">
-              <div class="cara frente libro-cara-pagina">
-                <div><h4>Cómo se estudia</h4><p>${escapeHtml(libro.nota)}</p></div>
-                <span class="libro-kicker">1 · Método</span>
-              </div>
-              <div class="cara dorso libro-cara-pagina">
-                <div><h4>Rutina sugerida</h4><ul><li>Leé el enunciado completo.</li><li>Probá sin mirar la clave.</li><li>Revisá la justificación.</li></ul></div>
-                <span class="libro-kicker">2 · Repaso</span>
-              </div>
-            </div>
-            <div class="hoja" data-i="2">
-              <div class="cara frente libro-cara-pagina">
-                <div><h4>Registro</h4><p>Cada intento queda guardado en este navegador. Los errores vuelven a aparecer en el repaso.</p></div>
-                <span class="libro-kicker">3 · Progreso</span>
-              </div>
-              <div class="cara dorso libro-cara-pagina">
-                <div><h4>${escapeHtml(libro.titulo.replace(/\n/g, ' '))}</h4><p>Todo el contenido en un mismo lugar. Seguí girando las páginas o abrí la materia.</p></div>
-                <button type="button" class="btn" data-nav="${escapeHtml(libro.nav)}">${escapeHtml(libro.cta)} →</button>
-              </div>
-            </div>
-          </div>
-          <div class="libro-sombra" aria-hidden="true"></div>
-        </article>
-        <p class="libro-pista">Tocá para pasar página · <kbd>↵</kbd> con el teclado</p>
-      </div>`;
+      <article class="materia-card" style="--libro-color: ${libro.color};">
+        <p class="materia-kicker">${escapeHtml(libro.kicker)}</p>
+        <h3 class="materia-titulo">${escapeHtml(libro.titulo.replace(/\n/g, ' '))}</h3>
+        <ul class="materia-capitulos">${capitulos}</ul>
+        <p class="materia-nota">${escapeHtml(libro.nota)}</p>
+        <button type="button" class="btn btn-bloque" data-nav="${escapeHtml(libro.nav)}">${escapeHtml(libro.cta)} →</button>
+      </article>`;
   }
 
   function htmlPanelProgreso() {
@@ -8323,16 +8434,14 @@ d) Trabajar en una sola rama para siempre
         <h1 class="sr-only" id="titulo-pantalla" tabindex="-1">Inicio</h1>
         <div class="exp-banner">${avisoAlmacenamiento}${bannerSesion}${bannerUltimo}</div>
 
-        <div class="exp-scene" data-escena>
+        <div class="exp-scene">
 
-          <section class="exp-section exp-hero" data-paleta="0">
-            <div class="exp-orb exp-orb-a exp-layer" data-x="-90" data-y="30" data-z="-220" data-rx="6" data-ry="-10" aria-hidden="true"></div>
-            <div class="exp-orb exp-orb-b exp-layer" data-x="70" data-y="-40" data-z="-120" data-rx="-8" data-ry="8" aria-hidden="true"></div>
+          <section class="exp-section reveal exp-hero" data-paleta="0">
             <div class="exp-inner">
               <div class="exp-layer" data-x="34" data-y="-26" data-z="70" data-ry="-3">
-                <p class="exp-eyebrow">Mesa de estudio · edición interactiva</p>
-                <h2 class="exp-titulo cinetico" data-kinetic>Aprender es abrir mundos</h2>
-                <p class="exp-sub">Cargá tus preguntas, practicá con feedback inmediato y rendí exámenes modelo. Todo se guarda en este navegador y cada sección responde a tu scroll.</p>
+                <p class="exp-eyebrow">Plataforma de estudio</p>
+                <h2 class="exp-titulo">Estudiá con método. Rendí con confianza.</h2>
+                <p class="exp-sub">Practicá con feedback inmediato, aprendé con tarjetas de recuperación activa y rendí exámenes modelo con temporizador. Tu progreso se guarda en este navegador.</p>
                 <div class="exp-hero-acciones">
                   <button type="button" class="btn btn-primario" data-accion="ejemplo">Probar con el ejemplo</button>
                   <button type="button" class="btn" data-nav="estudiar">Estudiar ahora</button>
@@ -8348,15 +8457,14 @@ d) Trabajar en una sola rama para siempre
                 <div class="exp-linea"></div>
               </div>
             </div>
-            <div class="exp-pista">Deslizá para explorar ↓</div>
           </section>
 
-          <section class="exp-section exp-biblioteca" data-paleta="1">
+          <section class="exp-section reveal exp-biblioteca" data-paleta="1">
             <div class="exp-inner exp-sticky">
               <div class="exp-layer" data-x="-38" data-y="18" data-z="55" data-rx="3" data-ry="-5">
-                <p class="exp-eyebrow">La biblioteca</p>
-                <h2 class="exp-titulo exp-titulo-small cinetico" data-kinetic>Cuatro materias, un escritorio</h2>
-                <p class="exp-sub">Cada libro guarda sus capítulos. Pasá las páginas con el scroll, el mouse o un toque y abrí la materia cuando quieras.</p>
+                <p class="exp-eyebrow">Materias</p>
+                <h2 class="exp-titulo exp-titulo-small">Todas tus materias en un solo lugar</h2>
+                <p class="exp-sub">Ingeniería de Software, Redes y Comunicaciones, Base de Datos y el laboratorio TP7 de Jardinería, con sus bancos de preguntas y ejercicios.</p>
               </div>
               <div class="exp-librera" data-librera>
                 ${LIBROS_EXPERIENCIA.map(htmlLibro).join('')}
@@ -8364,11 +8472,11 @@ d) Trabajar en una sola rama para siempre
             </div>
           </section>
 
-          <section class="exp-section exp-metodo" data-paleta="2">
+          <section class="exp-section reveal exp-metodo" data-paleta="2">
             <div class="exp-inner">
               <div class="exp-cabecera exp-layer" data-x="20" data-y="-18" data-z="45" data-ry="-2">
                 <p class="exp-eyebrow">El método</p>
-                <h2 class="exp-titulo exp-titulo-small cinetico" data-kinetic>Tres formas de dominar un tema</h2>
+                <h2 class="exp-titulo exp-titulo-small">Tres formas de dominar un tema</h2>
                 <p class="exp-sub">Elegí el ritmo: responder, rendir o repasar. Los tres caminos usan el mismo banco de preguntas.</p>
               </div>
               <div class="exp-metodo-grid">
@@ -8394,11 +8502,11 @@ d) Trabajar en una sola rama para siempre
             </div>
           </section>
 
-          <section class="exp-section exp-progreso" data-paleta="3">
+          <section class="exp-section reveal exp-progreso" data-paleta="3">
             <div class="exp-inner">
               <div class="exp-cabecera exp-layer" data-x="-22" data-y="14" data-z="55" data-ry="4">
                 <p class="exp-eyebrow">Tu progreso</p>
-                <h2 class="exp-titulo exp-titulo-small cinetico" data-kinetic>Repaso espaciado, sin vueltas</h2>
+                <h2 class="exp-titulo exp-titulo-small">Repaso espaciado, sin vueltas</h2>
                 <p class="exp-sub">La memoria olvida en curva: por eso cada respuesta se programa para volver justo antes de que se borre (1, 3, 7, 14, 30 días). Respondé con honestidad en el modo Aprender y el sistema ordena el resto.</p>
               </div>
               <article class="exp-tarjeta exp-layer" data-x="0" data-y="8" data-z="75">
@@ -8412,11 +8520,11 @@ d) Trabajar en una sola rama para siempre
             </div>
           </section>
 
-          <section class="exp-section exp-actividades" data-paleta="4">
+          <section class="exp-section reveal exp-actividades" data-paleta="4">
             <div class="exp-inner">
               <div class="exp-cabecera exp-layer" data-x="-24" data-y="16" data-z="50" data-ry="4">
                 <p class="exp-eyebrow">Práctica activa</p>
-                <h2 class="exp-titulo exp-titulo-small cinetico" data-kinetic>Actividades interactivas</h2>
+                <h2 class="exp-titulo exp-titulo-small">Actividades interactivas</h2>
                 <button type="button" class="btn btn-fantasma btn-chico" data-nav="actividades">Ver todas →</button>
               </div>
               <div class="exp-cards">
@@ -8427,11 +8535,11 @@ d) Trabajar en una sola rama para siempre
             </div>
           </section>
 
-          <section class="exp-section exp-datos" data-paleta="5">
+          <section class="exp-section reveal exp-datos" data-paleta="5">
             <div class="exp-inner">
               <div class="exp-cabecera exp-layer" data-x="28" data-y="-14" data-z="60" data-ry="-4">
                 <p class="exp-eyebrow">Laboratorios</p>
-                <h2 class="exp-titulo exp-titulo-small cinetico" data-kinetic>Base de Datos y TP7</h2>
+                <h2 class="exp-titulo exp-titulo-small">Base de Datos y TP7</h2>
                 <button type="button" class="btn btn-fantasma btn-chico" data-nav="sql">Abrir laboratorio →</button>
               </div>
               <div class="exp-cards">
@@ -8441,11 +8549,11 @@ d) Trabajar en una sola rama para siempre
             </div>
           </section>
 
-          <section class="exp-section exp-cargar" data-paleta="0">
+          <section class="exp-section reveal exp-cargar" data-paleta="0">
             <div class="exp-inner">
               <div class="exp-cabecera exp-layer" data-x="-18" data-y="12" data-z="45" data-ry="3">
                 <p class="exp-eyebrow">Traé tus preguntas</p>
-                <h2 class="exp-titulo exp-titulo-small cinetico" data-kinetic>Markdown o JSON, listo para estudiar</h2>
+                <h2 class="exp-titulo exp-titulo-small">Markdown o JSON, listo para estudiar</h2>
                 <p class="seccion-sub">Se validan antes de guardarse.</p>
               </div>
               <div class="exp-cards">
@@ -8476,11 +8584,11 @@ d) Trabajar en una sola rama para siempre
             </div>
           </section>
 
-          <section class="exp-section exp-bancos" data-paleta="1">
+          <section class="exp-section reveal exp-bancos" data-paleta="1">
             <div class="exp-inner">
               <div class="exp-cabecera exp-layer" data-x="22" data-y="-16" data-z="50" data-ry="-3">
                 <p class="exp-eyebrow">Tu colección</p>
-                <h2 class="exp-titulo exp-titulo-small cinetico" data-kinetic>Tus bancos</h2>
+                <h2 class="exp-titulo exp-titulo-small">Tus bancos</h2>
                 ${state.bancos.length ? '<button type="button" class="btn btn-fantasma btn-chico" data-nav="bancos">Gestionar →</button>' : ''}
               </div>
               <div class="exp-layer" data-x="-20" data-y="14" data-z="55" data-rx="3">${listaBancos}</div>
@@ -9070,7 +9178,10 @@ d) Trabajar en una sola rama para siempre
         a.mensaje = '¡Correcto! Ese concepto y su definición coinciden.';
       } else {
         a.errores += 1;
-        a.mensaje = 'Ese par no coincide. Probá con otra definición.';
+        const parCorrecto = a.pares.find((p) => p.id === a.seleccionIzq);
+        a.mensaje = parCorrecto
+          ? `Ese par no coincide. La respuesta correcta es: «${parCorrecto.izq}» va con «${parCorrecto.der}».`
+          : 'Ese par no coincide. Probá con otra definición.';
       }
       a.seleccionIzq = null;
       a.seleccionDer = null;
@@ -9582,7 +9693,10 @@ d) Trabajar en una sola rama para siempre
         a.mensaje = '¡Correcto! Ese par coincide.';
       } else {
         a.errores += 1;
-        a.mensaje = 'Ese par no coincide. Mirá otra vez la tabla y probá de nuevo.';
+        const parCorrecto = (a.pares || []).find((p) => p.id === a.seleccionIzq);
+        a.mensaje = parCorrecto && parCorrecto.der
+          ? `Ese par no coincide. La respuesta correcta es: «${parCorrecto.izq}» va con «${parCorrecto.der}».`
+          : 'Ese par no coincide. Mirá otra vez la tabla y probá de nuevo.';
       }
       a.seleccionIzq = null;
       a.seleccionDer = null;
@@ -9724,6 +9838,7 @@ d) Trabajar en una sola rama para siempre
         mensaje: 'Empezá con SELECT, INSERT, UPDATE, DELETE o CREATE. Una sola sentencia por ejercicio.'
       };
       state.sql.pista = true;
+      state.sql.solucion = true;
       render({ focus: '#feedback-sql' });
       anunciar('La sentencia no empieza con una instrucción SQL reconocida.');
       return;
@@ -9735,6 +9850,7 @@ d) Trabajar en una sola rama para siempre
         mensaje: 'Revisá los paréntesis y las comillas: hay algo que abre y no cierra.'
       };
       state.sql.pista = true;
+      state.sql.solucion = true;
       render({ focus: '#feedback-sql' });
       anunciar('Hay paréntesis o comillas sin cerrar.');
       return;
@@ -9748,7 +9864,8 @@ d) Trabajar en una sola rama para siempre
       anunciar('Respuesta correcta. Ejercicio resuelto.');
     } else {
       state.sql.pista = true;
-      anunciar('Todavía no. Revisá la pista y volvé a intentarlo.');
+      state.sql.solucion = true;
+      anunciar('Todavía no. La solución correcta quedó mostrada arriba.');
     }
     render({ focus: '#feedback-sql' });
   }
@@ -10040,7 +10157,7 @@ d) Trabajar en una sola rama para siempre
                 <strong>${resultado.acierto ? '¡Correcto!' : 'Todavía no.'}</strong>
                 ${resultado.acierto
                   ? ' La sentencia resuelve el problema.'
-                  : ' Revisá la pista y probá de nuevo. ¿Qué creés que devolvió tu consulta?'}
+                  : ' La solución correcta quedó mostrada arriba. Estudiala y probá de nuevo.'}
                 ${resultado.mensaje ? `<p>${escapeHtml(resultado.mensaje)}</p>` : ''}
               </div>
             </div>` : '<div id="feedback-sql" tabindex="-1"></div>'}
@@ -10220,6 +10337,7 @@ d) Trabajar en una sola rama para siempre
         criterios: [],
         mensaje: 'Empezá con SELECT. En el TP7 todas las consultas son de lectura.'
       };
+      state.tp7.solucion = true;
       render({ focus: '#tp7-feedback' });
       anunciar('La consulta no empieza con una instrucción SQL reconocida.');
       return;
@@ -10231,6 +10349,7 @@ d) Trabajar en una sola rama para siempre
         criterios: [],
         mensaje: 'Revisá los paréntesis y las comillas: hay algo que abre y no cierra.'
       };
+      state.tp7.solucion = true;
       render({ focus: '#tp7-feedback' });
       anunciar('Hay paréntesis o comillas sin cerrar.');
       return;
@@ -10251,7 +10370,8 @@ d) Trabajar en una sola rama para siempre
       anunciar('Consulta correcta. Reto resuelto.');
     } else {
       if (!state.tp7.modoExamen) state.tp7.pista = Math.max(1, state.tp7.pista);
-      anunciar('Todavía no. Revisá el checklist y volvé a intentarlo.');
+      state.tp7.solucion = true;
+      anunciar('Todavía no. La solución correcta quedó mostrada arriba.');
     }
     render({ focus: '#tp7-feedback' });
   }
@@ -10316,7 +10436,8 @@ d) Trabajar en una sola rama para siempre
       if (seleccion == null) {
         fallos.push(`Falta responder: ${def.pregunta}`);
       } else if (!def.correctas.includes(seleccion)) {
-        fallos.push(def.explicacion);
+        const correctaTxt = def.opciones[def.correctas[0]] || '';
+        fallos.push(`Respuesta correcta (${def.pregunta}): ${correctaTxt}. ${def.explicacion}`);
       }
     });
 
@@ -10714,7 +10835,7 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
                 <strong>${resultado.acierto ? '¡Correcto!' : 'Todavía no.'}</strong>
                 ${resultado.acierto
                   ? ' La consulta cumple todos los criterios del reto.'
-                  : ' Revisá el checklist y ajustá lo que falta. ¿Qué creés que devolvió tu consulta?'}
+                  : ' La solución correcta quedó mostrada arriba. Estudiala y probá de nuevo.'}
                 ${resultado.mensaje ? `<p>${escapeHtml(resultado.mensaje)}</p>` : ''}
                 ${resultado.criterios?.length ? `
                   <ul class="tp7-criterios">
@@ -11376,7 +11497,7 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
         return `
           <div class="feedback feedback-aprender" id="feedback" tabindex="-1">
             <div class="feedback-titulo"><span aria-hidden="true">◎</span> Autoevaluación honesta</div>
-            <p>La respuesta correcta es <strong>${String.fromCharCode(97 + correctaIdx)}) ${renderInline(pregunta.opciones[correctaIdx]?.texto || '')}</strong>. ¿La sabías?</p>
+            <p>La respuesta correcta es <strong>${String.fromCharCode(97 + correctaIdx)}) ${renderInline((pregunta.opciones[correctaIdx]?.texto || '').replace(/\s*\.\s*$/, ''))}</strong>. ¿La sabías?</p>
             ${pregunta.explicacion ? `<div class="explicacion"><p class="explicacion-titulo">Por qué</p><p>${renderMarkdown(pregunta.explicacion)}</p></div>` : ''}
             <div class="autoeval" role="group" aria-label="Autoevaluación">
               <button type="button" class="btn autoeval-ok" data-accion="aprender-sabia">✓ La sabía</button>
@@ -11395,6 +11516,7 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
       return `
         <div class="feedback ${clase}" id="feedback" tabindex="-1">
           <div class="feedback-titulo"><span aria-hidden="true">${icono}</span> ${titulo}</div>
+          <p>La respuesta correcta es <strong>${String.fromCharCode(97 + correctaIdx)}) ${renderInline((pregunta.opciones[correctaIdx]?.texto || '').replace(/\s*\.\s*$/, ''))}</strong>.</p>
           <p>${detalle}</p>
           ${pregunta.explicacion ? `<div class="explicacion"><p class="explicacion-titulo">Por qué</p><p>${renderMarkdown(pregunta.explicacion)}</p></div>` : ''}
         </div>`;
@@ -11404,7 +11526,7 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
 
     const correcta = pregunta.opciones.findIndex((o) => o.ok);
     const acierto = respuesta === correcta;
-    const textoCorrecto = pregunta.opciones[correcta]?.texto || '';
+    const textoCorrecto = (pregunta.opciones[correcta]?.texto || '').replace(/\s*\.\s*$/, '');
     const banco = bancoPorId(sesion.bancoId);
     const esDificil = banco ? pidsDificiles(banco).has(String(pregunta.pid)) : false;
 
@@ -11600,6 +11722,7 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
         </div>
         <p class="revision-enunciado">${renderMarkdown(d.enunciado)}</p>
         <div class="revision-opciones">${opciones}</div>
+        ${!d.acierto && d.correcta >= 0 ? `<p class="revision-correcta"><strong>Respuesta correcta:</strong> ${letras[d.correcta] || d.correcta + 1}) ${renderInline(d.opciones[d.correcta] || '')}</p>` : ''}
         ${d.explicacion ? `<p class="revision-explicacion"><strong>Por qué:</strong> ${renderMarkdown(d.explicacion)}</p>` : ''}
       </article>`;
   }
