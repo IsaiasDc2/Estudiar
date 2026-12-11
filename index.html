@@ -17,7 +17,7 @@
         document.documentElement.dataset.theme = oscuro ? 'dark' : 'light';
         document.documentElement.style.colorScheme = oscuro ? 'dark' : 'light';
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', oscuro ? '#0B0E14' : '#F4F6FB');
+        if (meta) meta.setAttribute('content', oscuro ? '#080a16' : '#f6f3ee');
       } catch (e) { /* almacenamiento bloqueado: se usa el tema del sistema */ }
     })();
   </script>
@@ -2473,6 +2473,126 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; }
   .temporizador.es-urgente { animation: none; }
 }
 
+/* ==========================================================================
+   Capa profesional · acabado global y metodología de estudio
+   ========================================================================== */
+:root {
+  --shadow-rest: 0 1px 2px rgba(8, 10, 22, 0.18), 0 10px 30px rgba(8, 10, 22, 0.14);
+  --shadow-lift: 0 2px 4px rgba(8, 10, 22, 0.2), 0 18px 44px rgba(8, 10, 22, 0.24);
+}
+:root[data-theme="light"] {
+  --shadow-rest: 0 1px 2px rgba(23, 19, 38, 0.05), 0 10px 28px rgba(23, 19, 38, 0.07);
+  --shadow-lift: 0 2px 4px rgba(23, 19, 38, 0.07), 0 18px 40px rgba(23, 19, 38, 0.12);
+}
+body { letter-spacing: -0.01em; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: var(--radio-full); border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+.cabecera {
+  box-shadow: 0 1px 0 var(--border-soft), 0 10px 34px rgba(8, 10, 22, 0.12);
+}
+.nav-btn[aria-current="page"] {
+  background: linear-gradient(135deg, var(--accent-soft), var(--sky-soft));
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+.sidebar { border-radius: 18px; overflow: hidden; }
+.sidebar-item { position: relative; border-radius: 12px; }
+.sidebar-item[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 8px; bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+.titulo-pagina {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+.seccion-titulo { letter-spacing: 0.08em; }
+.tarjeta, .banco-card, .exp-tarjeta { border-radius: 18px; }
+.banco-card:hover { box-shadow: var(--shadow-lift); transform: translateY(-2px); }
+.btn-primario {
+  background: linear-gradient(135deg, var(--accent-solid), var(--accent-hover));
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent-solid) 32%, transparent);
+}
+.btn-primario:hover { box-shadow: 0 10px 26px color-mix(in srgb, var(--accent-solid) 38%, transparent); }
+.opcion { border-radius: 14px; }
+.opcion:hover { box-shadow: var(--shadow-rest); }
+.examen-main {
+  padding: clamp(1.1rem, 3vw, 1.8rem);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+}
+.modo-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+.modo-card { border-radius: 16px; }
+
+/* Panel de progreso y dominio por banco */
+.exp-panel-stats { margin-top: 0; padding-top: 0; border-top: 0; }
+.dominio-lista { display: grid; gap: 1.1rem; margin-top: var(--space-5); }
+.dominio-fila { display: grid; gap: 0.45rem; }
+.dominio-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: var(--text-small);
+}
+.dominio-cabecera span { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.dominio-cabecera strong { font-family: var(--font-editorial); font-size: 1.1rem; }
+.dominio-barra {
+  height: 8px;
+  border-radius: var(--radio-full);
+  background: var(--surface-elevated-2);
+  overflow: hidden;
+}
+.dominio-barra > div {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--success), var(--accent-sky));
+  transition: width var(--dur-3) var(--ease);
+}
+
+/* Modo Aprender · tarjetas con recuperación activa */
+.aprender-caja {
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+  text-align: center;
+  margin-top: var(--space-5);
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border: 1.5px dashed var(--gold-line);
+  border-radius: 18px;
+  background: var(--gold-soft);
+}
+.aprender-caja .btn { min-width: 200px; }
+.feedback-aprender { border-color: var(--gold-line); }
+.feedback-warn-auto { border-color: var(--warning-line); background: var(--warning-soft); }
+.autoeval {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-top: var(--space-3);
+}
+.autoeval-ok { color: var(--success); border-color: var(--success-line); background: var(--success-soft); }
+.autoeval-warn { color: var(--warning); border-color: var(--warning-line); background: var(--warning-soft); }
+.autoeval-mal { color: var(--danger); border-color: var(--danger-line); background: var(--danger-soft); }
+.autoeval-ok:hover, .autoeval-warn:hover, .autoeval-mal:hover { filter: brightness(1.06); color: inherit; }
+@media (max-width: 620px) {
+  .autoeval { grid-template-columns: 1fr; }
+  .examen-main { padding: 1rem; border-radius: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .banco-card:hover, .btn-primario:hover { transform: none !important; }
+  .dominio-barra > div { transition: none; }
+}
+
 @media print {
   .cabecera, .pie, .sidebar, .toasts, .acciones-pregunta, .revision-filtros, .btn { display: none !important; }
   .layout { display: block; }
@@ -2729,6 +2849,7 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; }
     tema: 'estudio.tema.v1',
     prefs: 'estudio.prefs.v1',
     ultimo: 'estudio.ultimoResultado.v1',
+    srs: 'estudio.srs.v1',
     seedIngenieria: 'estudio.seed.ingenieria.v1',
     seedRedes: 'estudio.seed.redes.v1',
     redesProgreso: 'estudio.redes.completar.v1',
@@ -2855,7 +2976,7 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; }
         fecha: typeof a.fecha === 'string' ? a.fecha : new Date().toISOString(),
         bancoId: String(a.bancoId || ''),
         bancoNombre: String(a.bancoNombre || 'Banco'),
-        modo: ['practica', 'examen', 'repaso'].includes(a.modo) ? a.modo : 'practica',
+        modo: ['practica', 'examen', 'repaso', 'aprender'].includes(a.modo) ? a.modo : 'practica',
         total: numero(a.total),
         correctas: numero(a.correctas),
         incorrectas: numero(a.incorrectas),
@@ -2873,10 +2994,12 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; }
   function normalizarSesion(crudo) {
     if (!crudo || typeof crudo !== 'object') return null;
     if (!Array.isArray(crudo.preguntas) || !crudo.preguntas.length) return null;
-    if (!['practica', 'examen', 'repaso'].includes(crudo.modo)) return null;
+    if (!['practica', 'examen', 'repaso', 'aprender'].includes(crudo.modo)) return null;
 
     const preguntas = [];
     const respuestas = [];
+    const reveladas = [];
+    const autoevaluaciones = [];
     const marcadas = [];
     const marcadasOriginales = new Set(
       Array.isArray(crudo.marcadas) ? crudo.marcadas.filter((i) => Number.isInteger(i)) : []
@@ -2911,6 +3034,9 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; }
       const r = crudo.respuestas && crudo.respuestas[i];
       const rVisible = Number.isInteger(r) ? mapa.indexOf(r) : -1;
       respuestas.push(rVisible >= 0 ? rVisible : null);
+      reveladas.push(!!(Array.isArray(crudo.reveladas) && crudo.reveladas[i]));
+      const autoOriginal = Array.isArray(crudo.autoevaluaciones) ? crudo.autoevaluaciones[i] : null;
+      autoevaluaciones.push(['sabia', 'dude', 'no'].includes(autoOriginal) ? autoOriginal : null);
       if (marcadasOriginales.has(i)) marcadas.push(indiceNuevo);
       if (i === actualOriginal) actualNuevo = indiceNuevo;
     });
@@ -2929,6 +3055,8 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; }
       cfg: crudo.cfg && typeof crudo.cfg === 'object' ? crudo.cfg : { ...PREFS_DEFECTO },
       preguntas,
       respuestas,
+      reveladas,
+      autoevaluaciones,
       marcadas,
       actual: actualNuevo != null && actualNuevo >= 0 && actualNuevo < n ? actualNuevo : 0,
       limiteSeg: limite,
@@ -2954,6 +3082,7 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; }
         opciones: d.opciones.map((o) => String(o == null ? '' : o)),
         correcta: Number.isInteger(d.correcta) ? d.correcta : -1,
         respuesta: Number.isInteger(d.respuesta) ? d.respuesta : null,
+        autoevaluacion: ['sabia', 'dude', 'no'].includes(d.autoevaluacion) ? d.autoevaluacion : null,
         explicacion: typeof d.explicacion === 'string' ? d.explicacion : '',
         acierto: !!d.acierto,
         sinResponder: !!d.sinResponder,
@@ -2964,7 +3093,7 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; }
       ...crudo,
       fecha: typeof crudo.fecha === 'string' ? crudo.fecha : new Date().toISOString(),
       bancoNombre: String(crudo.bancoNombre || 'Sesión'),
-      modo: ['practica', 'examen', 'repaso'].includes(crudo.modo) ? crudo.modo : 'practica',
+      modo: ['practica', 'examen', 'repaso', 'aprender'].includes(crudo.modo) ? crudo.modo : 'practica',
       cfg: crudo.cfg && typeof crudo.cfg === 'object' ? crudo.cfg : { ...PREFS_DEFECTO },
       automatico: !!crudo.automatico,
       total: numero(crudo.total, detalle.length),
@@ -2979,6 +3108,24 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; }
       falladas: Array.isArray(crudo.falladas) ? crudo.falladas : [],
       marcadas: Array.isArray(crudo.marcadas) ? crudo.marcadas : []
     };
+  }
+
+  /* Repaso espaciado (SRS): nivel Leitner por pregunta. */
+  function normalizarSrs(crudo) {
+    const salida = {};
+    if (!crudo || typeof crudo !== 'object' || Array.isArray(crudo)) return salida;
+    Object.entries(crudo).forEach(([clave, valor]) => {
+      if (!valor || typeof valor !== 'object') return;
+      const nivel = Math.max(0, Math.min(5, Math.floor(Number(valor.nivel) || 0)));
+      salida[String(clave)] = {
+        nivel,
+        aciertos: Math.max(0, Math.floor(Number(valor.aciertos) || 0)),
+        fallos: Math.max(0, Math.floor(Number(valor.fallos) || 0)),
+        vence: typeof valor.vence === 'string' ? valor.vence : null,
+        ultima: typeof valor.ultima === 'string' ? valor.ultima : null
+      };
+    });
+    return salida;
   }
 
   /* ========================================================================
@@ -3005,7 +3152,7 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; }
     document.documentElement.dataset.theme = resuelto;
     document.documentElement.style.colorScheme = resuelto;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', resuelto === 'dark' ? '#0B0E14' : '#F4F6FB');
+    if (meta) meta.setAttribute('content', resuelto === 'dark' ? '#080a16' : '#f6f3ee');
 
     const boton = document.getElementById('btn-tema');
     if (boton) {
@@ -7355,6 +7502,7 @@ d) Trabajar en una sola rama para siempre
     historial: normalizarHistorial(safeGet(K.historial, [])),
     sesion: normalizarSesion(safeGet(K.sesion, null)),
     ultimoResultado: normalizarResultado(safeGet(K.ultimo, null)),
+    srs: normalizarSrs(safeGet(K.srs, {})),
     tema: cargarTema(),
     prefs: { ...PREFS_DEFECTO, ...(safeGet(K.prefs, {}) || {}) },
     pantalla: 'inicio',
@@ -7404,7 +7552,7 @@ d) Trabajar en una sola rama para siempre
     _reloj: null
   };
 
-  if (!['practica', 'examen', 'repaso'].includes(state.prefs.modo)) state.prefs.modo = 'practica';
+  if (!['practica', 'examen', 'repaso', 'aprender'].includes(state.prefs.modo)) state.prefs.modo = 'practica';
   if (!Number.isFinite(Number(state.prefs.cantidad))) state.prefs.cantidad = 0;
   if (typeof state.prefs.bloque !== 'string') state.prefs.bloque = '__todos__';
   if (!Number.isFinite(Number(state.prefs.minutosPorPregunta))) state.prefs.minutosPorPregunta = 1;
@@ -7512,6 +7660,112 @@ d) Trabajar en una sola rama para siempre
     return set;
   }
 
+  /* ------------------------------------------------------------------------
+     Repaso espaciado (Leitner simplificado): cada pregunta tiene un nivel
+     0–5 y una fecha de vencimiento. Acertar sube el nivel y amplía el
+     intervalo (1, 3, 7, 14, 30 días); dudar lo mantiene; fallar vuelve a 0.
+     ------------------------------------------------------------------------ */
+  const SRS_INTERVALOS_DIAS = [0, 1, 3, 7, 14, 30];
+  const SRS_REVISION_MINUTOS = 10;
+
+  function srsClave(bancoId, pid) {
+    return `${bancoId}::${pid}`;
+  }
+
+  function srsDe(bancoId, pid) {
+    return state.srs[srsClave(bancoId, pid)] || null;
+  }
+
+  function srsVenceMs(entrada) {
+    if (!entrada || !entrada.vence) return 0;
+    const t = Date.parse(entrada.vence);
+    return Number.isFinite(t) ? t : 0;
+  }
+
+  function esSrsVencida(bancoId, pid, ahora = Date.now()) {
+    return srsVenceMs(srsDe(bancoId, pid)) <= ahora;
+  }
+
+  function guardarSrs() {
+    safeSet(K.srs, state.srs, true);
+  }
+
+  function registrarSrsSesion(sesion) {
+    const resumen = { sabia: 0, dude: 0, no: 0, vencenHoy: 0 };
+    if (!sesion || !sesion.bancoId) return resumen;
+    const ahora = Date.now();
+    sesion.preguntas.forEach((q, i) => {
+      const correcta = q.opciones.findIndex((o) => o.ok);
+      const respuesta = (sesion.respuestas || [])[i];
+      let resultado;
+      if (sesion.modo === 'aprender') {
+        resultado = (sesion.autoevaluaciones || [])[i] || 'no';
+      } else if (respuesta == null) {
+        resultado = 'no';
+      } else {
+        resultado = respuesta === correcta ? 'sabia' : 'no';
+      }
+      resumen[resultado] += 1;
+
+      const clave = srsClave(sesion.bancoId, q.pid);
+      const previa = state.srs[clave] || { nivel: 0, aciertos: 0, fallos: 0, vence: null, ultima: null };
+      let nivel = previa.nivel;
+      let venceMs;
+      if (resultado === 'sabia') {
+        nivel = Math.min(5, previa.nivel + 1);
+        previa.aciertos += 1;
+        venceMs = ahora + SRS_INTERVALOS_DIAS[nivel] * 86400000;
+      } else if (resultado === 'dude') {
+        venceMs = ahora + (previa.nivel === 0 ? SRS_REVISION_MINUTOS * 60000 : 86400000);
+      } else {
+        nivel = 0;
+        previa.fallos += 1;
+        venceMs = ahora + SRS_REVISION_MINUTOS * 60000;
+      }
+      previa.nivel = nivel;
+      previa.vence = new Date(venceMs).toISOString();
+      previa.ultima = new Date(ahora).toISOString();
+      state.srs[clave] = previa;
+      if (venceMs - ahora <= 86400000) resumen.vencenHoy += 1;
+    });
+    guardarSrs();
+    return resumen;
+  }
+
+  function estadisticasSrs(banco) {
+    const usables = banco ? preguntasUsables(banco) : [];
+    const ahora = Date.now();
+    let vencidas = 0;
+    let dominadas = 0;
+    let aprendiendo = 0;
+    let nuevas = 0;
+    usables.forEach((p) => {
+      const e = srsDe(banco.id, p.id);
+      if (!e) { nuevas += 1; return; }
+      if (srsVenceMs(e) <= ahora) vencidas += 1;
+      if (e.nivel >= 4) dominadas += 1;
+      else aprendiendo += 1;
+    });
+    return { total: usables.length, vencidas, dominadas, aprendiendo, nuevas };
+  }
+
+  function rachaEstudio() {
+    const dias = new Set(state.historial.map((a) => String(a.fecha || '').slice(0, 10)).filter(Boolean));
+    Object.values(state.srs).forEach((e) => {
+      if (e.ultima) dias.add(String(e.ultima).slice(0, 10));
+    });
+    if (!dias.size) return 0;
+    const hoy = new Date();
+    const claveDia = (d) => d.toISOString().slice(0, 10);
+    if (!dias.has(claveDia(hoy))) hoy.setDate(hoy.getDate() - 1);
+    let racha = 0;
+    while (dias.has(claveDia(hoy))) {
+      racha += 1;
+      hoy.setDate(hoy.getDate() - 1);
+    }
+    return racha;
+  }
+
   function contarDisponibles(banco, cfg) {
     const usables = preguntasUsables(banco);
     let pool = usables;
@@ -7521,7 +7775,8 @@ d) Trabajar en una sola rama para siempre
     if (cfg.modo === 'repaso') {
       const falladas = pidsFalladosDeBanco(banco.id);
       const dificiles = new Set(banco.dificiles.map(String));
-      pool = pool.filter((p) => falladas.has(String(p.id)) || dificiles.has(String(p.id)));
+      pool = pool.filter((p) =>
+        falladas.has(String(p.id)) || dificiles.has(String(p.id)) || esSrsVencida(banco.id, p.id));
     }
     const total = pool.length;
     const usadas = cfg.cantidad > 0 ? Math.min(cfg.cantidad, total) : total;
@@ -7543,7 +7798,10 @@ d) Trabajar en una sola rama para siempre
     if (cfg.modo === 'repaso') {
       const falladas = pidsFalladosDeBanco(banco.id);
       const dificiles = new Set(banco.dificiles.map(String));
-      pool = pool.filter((p) => falladas.has(String(p.id)) || dificiles.has(String(p.id)));
+      pool = pool.filter((p) =>
+        falladas.has(String(p.id)) || dificiles.has(String(p.id)) || esSrsVencida(banco.id, p.id));
+      // Las más vencidas primero: el repaso espaciado manda sobre el azar.
+      pool.sort((a, b) => srsVenceMs(srsDe(banco.id, a.id)) - srsVenceMs(srsDe(banco.id, b.id)));
     }
 
     if (Array.isArray(pidsOverride) && pidsOverride.length) {
@@ -7556,12 +7814,14 @@ d) Trabajar en una sola rama para siempre
     const ordenOriginal = new Map(pool.map((p, i) => [p, i]));
     let seleccion = pool.slice();
 
-    if (cfg.cantidad > 0 && cfg.cantidad < seleccion.length) {
+    if (cfg.modo === 'repaso' && cfg.cantidad > 0 && cfg.cantidad < seleccion.length) {
+      seleccion = seleccion.slice(0, cfg.cantidad);
+    } else if (cfg.cantidad > 0 && cfg.cantidad < seleccion.length) {
       seleccion = shuffle(seleccion).slice(0, cfg.cantidad);
       if (!cfg.ordenPreguntas) {
         seleccion.sort((a, b) => ordenOriginal.get(a) - ordenOriginal.get(b));
       }
-    } else if (cfg.ordenPreguntas) {
+    } else if (cfg.ordenPreguntas && cfg.modo !== 'repaso') {
       seleccion = shuffle(seleccion);
     }
 
@@ -7601,6 +7861,8 @@ d) Trabajar en una sola rama para siempre
       },
       preguntas,
       respuestas: Array(n).fill(null),
+      reveladas: Array(n).fill(false),
+      autoevaluaciones: Array(n).fill(null),
       marcadas: [],
       actual: 0,
       limiteSeg: limite,
@@ -7615,7 +7877,11 @@ d) Trabajar en una sola rama para siempre
     const detalle = sesion.preguntas.map((q, i) => {
       const correcta = q.opciones.findIndex((o) => o.ok);
       const respuesta = sesion.respuestas[i];
-      const sinResponder = respuesta == null;
+      const autoevaluacion = (sesion.autoevaluaciones || [])[i] || null;
+      const sinResponder = sesion.modo === 'aprender' ? autoevaluacion == null : respuesta == null;
+      const acierto = sesion.modo === 'aprender'
+        ? autoevaluacion === 'sabia'
+        : !sinResponder && respuesta === correcta;
       return {
         pid: String(q.pid),
         nro: q.nro,
@@ -7624,8 +7890,9 @@ d) Trabajar en una sola rama para siempre
         opciones: q.opciones.map((o) => o.texto),
         correcta,
         respuesta,
+        autoevaluacion,
         explicacion: q.explicacion || '',
-        acierto: !sinResponder && respuesta === correcta,
+        acierto,
         sinResponder,
         marcada: sesion.marcadas.includes(i)
       };
@@ -7742,12 +8009,14 @@ d) Trabajar en una sola rama para siempre
   function htmlBadgeModo(modo) {
     if (modo === 'examen') return '<span class="badge badge-accent">Examen</span>';
     if (modo === 'repaso') return '<span class="badge badge-warn">Repaso</span>';
+    if (modo === 'aprender') return '<span class="badge badge-gold">Aprender</span>';
     return '<span class="badge badge-info">Práctica</span>';
   }
 
   function htmlBancoMini(banco) {
     const bloques = bloquesDeBanco(banco);
     const sinClave = banco.preguntas.filter((p) => p.sinClave).length;
+    const vencidasSrs = estadisticasSrs(banco).vencidas;
     return `
       <article class="banco-card">
         <div class="banco-cabecera">
@@ -7757,6 +8026,7 @@ d) Trabajar en una sola rama para siempre
               <span>${plural(banco.preguntas.length, 'pregunta', 'preguntas')}</span>
               <span>${plural(bloques.length, 'bloque', 'bloques')}</span>
               ${sinClave ? `<span class="texto-muted">${sinClave} sin clave</span>` : ''}
+              ${vencidasSrs ? `<span class="badge badge-warn">${vencidasSrs} para repasar</span>` : ''}
             </p>
           </div>
           <button type="button" class="btn btn-primario btn-chico" data-accion="estudiar-banco" data-id="${escapeHtml(banco.id)}">
@@ -7973,9 +8243,39 @@ d) Trabajar en una sola rama para siempre
       </div>`;
   }
 
+  function htmlPanelProgreso() {
+    if (!state.bancos.length) {
+      return '<p class="texto-chico texto-muted">Todavía no hay bancos. Cargá tus preguntas y tu progreso de repaso va a aparecer acá.</p>';
+    }
+    const filas = state.bancos.slice(0, 4).map((banco) => {
+      const s = estadisticasSrs(banco);
+      const pct = s.total ? Math.round((s.dominadas / s.total) * 100) : 0;
+      return `
+        <div class="dominio-fila">
+          <div class="dominio-cabecera">
+            <strong>${escapeHtml(banco.nombre)}</strong>
+            <span>${s.dominadas}/${s.total} dominadas · ${s.vencidas} para repasar hoy</span>
+          </div>
+          <div class="dominio-barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Dominio de ${escapeHtml(banco.nombre)}: ${pct} por ciento">
+            <div style="width: ${pct}%"></div>
+          </div>
+          ${s.vencidas ? `<button type="button" class="btn btn-chico" data-accion="repaso-banco" data-id="${escapeHtml(banco.id)}">Repasar ${s.vencidas} ${s.vencidas === 1 ? 'vencida' : 'vencidas'} →</button>` : ''}
+        </div>`;
+    }).join('');
+    return `<div class="dominio-lista">${filas}</div>`;
+  }
+
   function vistaInicio() {
     const totalPreguntas = state.bancos.reduce((acc, b) => acc + b.preguntas.length, 0);
     const prom = promedioHistorial();
+    const srsTotales = state.bancos.reduce((acc, b) => {
+      const s = estadisticasSrs(b);
+      acc.vencidas += s.vencidas;
+      acc.dominadas += s.dominadas;
+      acc.total += s.total;
+      return acc;
+    }, { vencidas: 0, dominadas: 0, total: 0 });
+    const racha = rachaEstudio();
     const sesion = state.sesion;
     const ultimo = state.ultimoResultado;
 
@@ -8075,7 +8375,7 @@ d) Trabajar en una sola rama para siempre
                 <article class="exp-tarjeta exp-layer" data-x="-46" data-y="24" data-z="90" data-rx="5" data-ry="-7">
                   <span class="exp-tarjeta-num">01 / Práctica</span>
                   <h3>Aprender al instante</h3>
-                  <p>Feedback inmediato, explicación y opción de reintentar. Sin reloj, sin presión.</p>
+                  <p>Feedback inmediato, explicación y reintento. En modo Aprender, intentás recordar antes de ver la respuesta: así se fija.</p>
                   <button type="button" class="btn" data-nav="estudiar">Empezar práctica →</button>
                 </article>
                 <article class="exp-tarjeta exp-layer" data-x="0" data-y="0" data-z="130" data-rx="-3" data-ry="0">
@@ -8086,15 +8386,33 @@ d) Trabajar en una sola rama para siempre
                 </article>
                 <article class="exp-tarjeta exp-layer" data-x="46" data-y="24" data-z="90" data-rx="5" data-ry="7">
                   <span class="exp-tarjeta-num">03 / Repaso</span>
-                  <h3>Volver a lo difícil</h3>
-                  <p>Solo las preguntas que fallaste o marcaste como difíciles. Repetir también es aprender.</p>
+                  <h3>Volver justo a tiempo</h3>
+                  <p>Repaso espaciado: primero las vencidas según tu curva de olvido. Estudiar en el momento justo vale más que estudiar mucho.</p>
                   <button type="button" class="btn" data-nav="redes">Probar Completar →</button>
                 </article>
               </div>
             </div>
           </section>
 
-          <section class="exp-section exp-actividades" data-paleta="3">
+          <section class="exp-section exp-progreso" data-paleta="3">
+            <div class="exp-inner">
+              <div class="exp-cabecera exp-layer" data-x="-22" data-y="14" data-z="55" data-ry="4">
+                <p class="exp-eyebrow">Tu progreso</p>
+                <h2 class="exp-titulo exp-titulo-small cinetico" data-kinetic>Repaso espaciado, sin vueltas</h2>
+                <p class="exp-sub">La memoria olvida en curva: por eso cada respuesta se programa para volver justo antes de que se borre (1, 3, 7, 14, 30 días). Respondé con honestidad en el modo Aprender y el sistema ordena el resto.</p>
+              </div>
+              <article class="exp-tarjeta exp-layer" data-x="0" data-y="8" data-z="75">
+                <div class="exp-stats exp-panel-stats">
+                  <div class="exp-stat"><strong>${srsTotales.vencidas}</strong><span>Para repasar hoy</span></div>
+                  <div class="exp-stat"><strong>${srsTotales.dominadas}</strong><span>Dominadas</span></div>
+                  <div class="exp-stat"><strong>${racha}</strong><span>${racha === 1 ? 'Día de racha' : 'Días de racha'}</span></div>
+                </div>
+                ${htmlPanelProgreso()}
+              </article>
+            </div>
+          </section>
+
+          <section class="exp-section exp-actividades" data-paleta="4">
             <div class="exp-inner">
               <div class="exp-cabecera exp-layer" data-x="-24" data-y="16" data-z="50" data-ry="4">
                 <p class="exp-eyebrow">Práctica activa</p>
@@ -8109,7 +8427,7 @@ d) Trabajar en una sola rama para siempre
             </div>
           </section>
 
-          <section class="exp-section exp-datos" data-paleta="4">
+          <section class="exp-section exp-datos" data-paleta="5">
             <div class="exp-inner">
               <div class="exp-cabecera exp-layer" data-x="28" data-y="-14" data-z="60" data-ry="-4">
                 <p class="exp-eyebrow">Laboratorios</p>
@@ -8123,7 +8441,7 @@ d) Trabajar en una sola rama para siempre
             </div>
           </section>
 
-          <section class="exp-section exp-cargar" data-paleta="5">
+          <section class="exp-section exp-cargar" data-paleta="0">
             <div class="exp-inner">
               <div class="exp-cabecera exp-layer" data-x="-18" data-y="12" data-z="45" data-ry="3">
                 <p class="exp-eyebrow">Traé tus preguntas</p>
@@ -8158,7 +8476,7 @@ d) Trabajar en una sola rama para siempre
             </div>
           </section>
 
-          <section class="exp-section exp-bancos" data-paleta="0">
+          <section class="exp-section exp-bancos" data-paleta="1">
             <div class="exp-inner">
               <div class="exp-cabecera exp-layer" data-x="22" data-y="-16" data-z="50" data-ry="-3">
                 <p class="exp-eyebrow">Tu colección</p>
@@ -8182,6 +8500,7 @@ d) Trabajar en una sola rama para siempre
       ? `<div class="lista-bancos">${state.bancos.map((b) => {
           const bloques = bloquesDeBanco(b);
           const sinClave = b.preguntas.filter((p) => p.sinClave).length;
+          const vencidasSrs = estadisticasSrs(b).vencidas;
           return `
             <article class="banco-card">
               <div class="banco-cabecera">
@@ -8192,6 +8511,7 @@ d) Trabajar en una sola rama para siempre
                     <span>${plural(bloques.length, 'bloque', 'bloques')}</span>
                     <span>${escapeHtml(formatearFecha(b.creado))}</span>
                     ${sinClave ? `<span class="badge badge-warn">${sinClave} sin clave</span>` : ''}
+                    ${vencidasSrs ? `<span class="badge badge-warn">${vencidasSrs} para repasar hoy</span>` : ''}
                   </p>
                 </div>
                 <button type="button" class="btn btn-primario btn-chico" data-accion="estudiar-banco" data-id="${escapeHtml(b.id)}">Estudiar</button>
@@ -10789,6 +11109,8 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
     const dificiles = pidsDificiles(banco);
     const repasoSet = new Set([...falladas, ...dificiles]);
     const repasoCount = usables.filter((p) => repasoSet.has(String(p.id))).length;
+    const srsStats = estadisticasSrs(banco);
+    const repasoTotal = usables.filter((p) => repasoSet.has(String(p.id)) || esSrsVencida(banco.id, p.id)).length;
 
     const bancoOpciones = state.bancos.map((b) =>
       `<option value="${escapeHtml(b.id)}" ${b.id === banco.id ? 'selected' : ''}>${escapeHtml(b.nombre)} (${b.preguntas.length})</option>`
@@ -10807,7 +11129,7 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
           ${state._origenEstudio === 'redes' ? '<button type="button" class="btn btn-fantasma btn-chico" data-accion="redes-menu">← Redes y Comunicaciones</button>' : ''}
           <p class="eyebrow">Sesión</p>
           <h1 class="titulo-pagina" id="titulo-pantalla" tabindex="-1">Configurar estudio</h1>
-          <p class="subtitulo">Elegí cómo querés practicar. Todo se puede cambiar antes de empezar.</p>
+          <p class="subtitulo">Elegí cómo querés practicar. Cada respuesta alimenta el repaso espaciado: el sistema programa tu próxima revisión en 1, 3, 7, 14 o 30 días.</p>
         </div>
 
         <div class="config-grid">
@@ -10828,14 +11150,19 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
                   <span class="modo-card-desc">Feedback inmediato, explicación y opción de reintentar. Sin límite de tiempo.</span>
                 </label>
                 <label class="modo-card">
+                  <input type="radio" name="modo" value="aprender" ${modo === 'aprender' ? 'checked' : ''}>
+                  <span class="modo-card-titulo"><span class="punto" aria-hidden="true"></span>Aprender · tarjetas</span>
+                  <span class="modo-card-desc">Recuperación activa: intentá recordar, revelá la respuesta y autoevaluate («la sabía», «dudé», «no la sabía»). Ideal para fijar contenido nuevo.</span>
+                </label>
+                <label class="modo-card">
                   <input type="radio" name="modo" value="examen" ${modo === 'examen' ? 'checked' : ''}>
                   <span class="modo-card-titulo"><span class="punto" aria-hidden="true"></span>Examen modelo</span>
                   <span class="modo-card-desc">Temporizador, navegación libre, marcas para revisar y sin respuestas hasta entregar.</span>
                 </label>
                 <label class="modo-card">
                   <input type="radio" name="modo" value="repaso" ${modo === 'repaso' ? 'checked' : ''}>
-                  <span class="modo-card-titulo"><span class="punto" aria-hidden="true"></span>Repaso de errores</span>
-                  <span class="modo-card-desc">Solo preguntas falladas antes o marcadas como difíciles. ${repasoCount ? `${repasoCount} disponibles.` : 'Todavía no hay ninguna.'}</span>
+                  <span class="modo-card-titulo"><span class="punto" aria-hidden="true"></span>Repaso espaciado</span>
+                  <span class="modo-card-desc">Primero las vencidas según tu curva de olvido, después las falladas y difíciles. ${repasoTotal ? `${repasoTotal} para repasar hoy (${srsStats.vencidas} vencidas).` : 'Todavía no hay ninguna: hacé una práctica.'}</span>
                 </label>
               </div>
             </fieldset>
@@ -10883,6 +11210,7 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
               <li><span>Preguntas</span><span id="res-preguntas">—</span></li>
               <li><span>Sin clave</span><span id="res-excluidas">—</span></li>
               <li><span>Tiempo</span><span id="res-tiempo">—</span></li>
+              <li><span>Repaso espaciado</span><span id="res-srs">—</span></li>
             </ul>
             <div id="res-aviso" class="alerta alerta-warn oculto" role="status"></div>
             <button type="submit" form="form-config" class="btn btn-primario btn-bloque" id="btn-empezar">Empezar</button>
@@ -10897,7 +11225,7 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
     if (!form) return { ...state.prefs };
     const fd = new FormData(form);
     return {
-      modo: ['practica', 'examen', 'repaso'].includes(String(fd.get('modo'))) ? String(fd.get('modo')) : 'practica',
+      modo: ['practica', 'examen', 'repaso', 'aprender'].includes(String(fd.get('modo'))) ? String(fd.get('modo')) : 'practica',
       cantidad: Math.max(0, Number(fd.get('cantidad')) || 0),
       bloque: String(fd.get('bloque') || '__todos__'),
       ordenPreguntas: fd.has('ordenPreguntas'),
@@ -10930,8 +11258,15 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
     const ayuda = document.getElementById('cfg-tiempo-ayuda');
 
     if (resBanco) resBanco.textContent = banco.nombre;
+    const resSrs = document.getElementById('res-srs');
+    if (resSrs) {
+      const s = estadisticasSrs(banco);
+      resSrs.textContent = `${s.vencidas} vencidas · ${s.dominadas} dominadas`;
+    }
     if (resModo) {
-      resModo.textContent = cfg.modo === 'examen' ? 'Examen modelo' : cfg.modo === 'repaso' ? 'Repaso de errores' : 'Práctica';
+      resModo.textContent = cfg.modo === 'examen' ? 'Examen modelo'
+        : cfg.modo === 'repaso' ? 'Repaso espaciado'
+        : cfg.modo === 'aprender' ? 'Aprender · tarjetas' : 'Práctica';
     }
     if (resPreguntas) resPreguntas.textContent = `${datos.usadas} de ${datos.total}`;
     if (resExcluidas) resExcluidas.textContent = datos.sinClave ? `${datos.sinClave} (no se usan)` : 'Ninguna';
@@ -10952,7 +11287,7 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
     let mensaje = '';
     if (!datos.total) {
       mensaje = cfg.modo === 'repaso'
-        ? 'No hay errores ni preguntas difíciles en este banco. Hacé una práctica o marcá preguntas como difíciles.'
+        ? 'No hay preguntas vencidas ni errores en este banco. Hacé una práctica o marcá preguntas como difíciles.'
         : 'No hay preguntas usables con este filtro. Revisá la clave o elegí otro bloque.';
     } else if (cfg.modo === 'repaso' && datos.usadas === 0) {
       mensaje = 'No hay preguntas para repasar con este filtro.';
@@ -10966,8 +11301,10 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
       btn.textContent = cfg.modo === 'examen'
         ? 'Empezar examen'
         : cfg.modo === 'repaso'
-          ? 'Repasar errores'
-          : 'Empezar práctica';
+          ? 'Repasar lo vencido'
+          : cfg.modo === 'aprender'
+            ? 'Empezar a aprender'
+            : 'Empezar práctica';
     }
   }
 
@@ -10986,10 +11323,18 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
   }
 
   function htmlOpciones(sesion, pregunta, indice) {
+    if (sesion.modo === 'aprender' && !(sesion.reveladas || [])[indice]) {
+      return `
+        <div class="aprender-caja">
+          <p class="texto-chico texto-muted">Intentá recordar la respuesta correcta antes de verla. Si dudás, vale decirlo: la honestidad hace que el repaso funcione.</p>
+          <button type="button" class="btn btn-primario" id="btn-aprender-revelar" data-accion="aprender-revelar">Ver respuesta</button>
+          <p class="texto-xs texto-faint">Atajo: Enter para revelar · 1 / 2 / 3 para autoevaluarte después.</p>
+        </div>`;
+    }
     const esExamen = sesion.modo === 'examen';
     const respuesta = sesion.respuestas[indice];
     const respondida = respuesta != null;
-    const bloqueada = !esExamen && respondida;
+    const bloqueada = !esExamen && (respondida || sesion.modo === 'aprender');
     const correcta = pregunta.opciones.findIndex((o) => o.ok);
 
     const opciones = pregunta.opciones.map((opcion, j) => {
@@ -11023,6 +11368,37 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
 
   function htmlFeedback(sesion, pregunta, indice) {
     if (sesion.modo === 'examen') return '';
+    if (sesion.modo === 'aprender') {
+      if (!(sesion.reveladas || [])[indice]) return '';
+      const autoevaluacion = (sesion.autoevaluaciones || [])[indice] || null;
+      const correctaIdx = pregunta.opciones.findIndex((o) => o.ok);
+      if (!autoevaluacion) {
+        return `
+          <div class="feedback feedback-aprender" id="feedback" tabindex="-1">
+            <div class="feedback-titulo"><span aria-hidden="true">◎</span> Autoevaluación honesta</div>
+            <p>La respuesta correcta es <strong>${String.fromCharCode(97 + correctaIdx)}) ${renderInline(pregunta.opciones[correctaIdx]?.texto || '')}</strong>. ¿La sabías?</p>
+            ${pregunta.explicacion ? `<div class="explicacion"><p class="explicacion-titulo">Por qué</p><p>${renderMarkdown(pregunta.explicacion)}</p></div>` : ''}
+            <div class="autoeval" role="group" aria-label="Autoevaluación">
+              <button type="button" class="btn autoeval-ok" data-accion="aprender-sabia">✓ La sabía</button>
+              <button type="button" class="btn autoeval-warn" data-accion="aprender-dude">≈ Dudé</button>
+              <button type="button" class="btn autoeval-mal" data-accion="aprender-no">✕ No la sabía</button>
+            </div>
+            <p class="texto-xs texto-faint mt-2">«La sabía» sube de nivel (repaso en 1–30 días) · «Dudé» se repite pronto · «No la sabía» vuelve en 10 minutos.</p>
+          </div>`;
+      }
+      const textos = {
+        sabia: ['✓', 'La sabías', 'feedback-ok', 'Sube de nivel en el repaso espaciado. Bien ahí.'],
+        dude: ['≈', 'Dudaste', 'feedback-warn-auto', 'Queda para repaso pronto: todavía no está fija.'],
+        no: ['✕', 'No la sabías', 'feedback-mal', 'Vuelve en 10 minutos. Leer la explicación ahora es la mejor inversión.']
+      };
+      const [icono, titulo, clase, detalle] = textos[autoevaluacion] || textos.no;
+      return `
+        <div class="feedback ${clase}" id="feedback" tabindex="-1">
+          <div class="feedback-titulo"><span aria-hidden="true">${icono}</span> ${titulo}</div>
+          <p>${detalle}</p>
+          ${pregunta.explicacion ? `<div class="explicacion"><p class="explicacion-titulo">Por qué</p><p>${renderMarkdown(pregunta.explicacion)}</p></div>` : ''}
+        </div>`;
+    }
     const respuesta = sesion.respuestas[indice];
     if (respuesta == null) return '';
 
@@ -11097,7 +11473,7 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
 
     return `
       <section class="pantalla" aria-labelledby="enunciado">
-        <h1 class="sr-only" id="titulo-pantalla" tabindex="-1">${esExamen ? 'Examen modelo' : sesion.modo === 'repaso' ? 'Repaso de errores' : 'Práctica'}</h1>
+        <h1 class="sr-only" id="titulo-pantalla" tabindex="-1">${esExamen ? 'Examen modelo' : sesion.modo === 'repaso' ? 'Repaso espaciado' : sesion.modo === 'aprender' ? 'Aprender · tarjetas' : 'Práctica'}</h1>
         <div class="examen-barra">
           <div class="examen-barra-grupo">
             <button type="button" class="btn btn-chico" data-accion="salir-examen">← Salir</button>
@@ -11217,6 +11593,7 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
         <div class="revision-cabecera">
           <span class="revision-num">Pregunta ${d.nro || ''}</span>
           ${d.acierto ? '<span class="badge badge-ok">Correcta</span>' : d.sinResponder ? '<span class="badge badge-warn">Sin responder</span>' : '<span class="badge badge-mal">Incorrecta</span>'}
+          ${d.autoevaluacion === 'dude' ? '<span class="badge badge-warn">Dudaste</span>' : ''}
           ${d.marcada ? '<span class="badge badge-warn">Marcada</span>' : ''}
           ${d.bloque ? `<span class="badge badge-info">${escapeHtml(d.bloque)}</span>` : ''}
           ${banco ? `<button type="button" class="btn btn-chico" data-accion="dificil" data-pid="${escapeHtml(d.pid)}" aria-pressed="${esDificil}">${esDificil ? 'Quitar de difíciles' : 'Marcar como difícil'}</button>` : ''}
@@ -11286,6 +11663,7 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
           <p class="eyebrow">Resultados · ${escapeHtml(formatearFecha(r.fecha))}</p>
           <h1 class="titulo-pagina" id="titulo-pantalla" tabindex="-1">${escapeHtml(r.bancoNombre || 'Sesión')}</h1>
           <p class="subtitulo">${htmlBadgeModo(r.modo)} ${r.automatico ? '<span class="badge badge-warn">Entregado por tiempo</span>' : ''}</p>
+          ${r.srs ? `<p class="texto-chico texto-muted" role="status"><strong>Repaso espaciado:</strong> ${r.srs.sabia} ${r.srs.sabia === 1 ? 'pregunta sube' : 'preguntas suben'} de nivel · ${r.srs.dude} ${r.srs.dude === 1 ? 'dudada queda' : 'dudadas quedan'} para repaso pronto · ${r.srs.no} ${r.srs.no === 1 ? 'vuelve' : 'vuelven'} en 10 minutos.</p>` : ''}
         </div>
 
         <div class="resultado-hero">
@@ -11584,7 +11962,13 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
           <li><span>Marcar para revisar</span><span><kbd>M</kbd></span></li>
           <li><span>Esta ayuda</span><span><kbd>?</kbd></span></li>
           <li><span>Cerrar ventanas</span><span><kbd>Esc</kbd></span></li>
+          <li><span>Aprender: revelar respuesta</span><span><kbd>Enter</kbd></span></li>
+          <li><span>Aprender: autoevaluar</span><span><kbd>1</kbd> sabía · <kbd>2</kbd> dudé · <kbd>3</kbd> no sabía</span></li>
         </ul>
+        <div class="explicacion mt-3">
+          <p class="explicacion-titulo">Cómo funciona el repaso espaciado</p>
+          <p>Cada respuesta programa tu próxima revisión. Si la sabés, vuelve en 1, 3, 7, 14 y hasta 30 días; si dudás, queda para pronto; si fallás, vuelve en 10 minutos. El modo Repaso empieza siempre por las vencidas: estudiar justo a tiempo vale más que estudiar mucho.</p>
+        </div>
         <p class="texto-xs texto-faint mt-3">Los atajos se desactivan mientras escribís en un campo de texto.</p>`,
       acciones: [{ texto: 'Entendido', clase: 'btn-primario' }]
     });
@@ -11596,7 +11980,7 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
     abrirModal({
       titulo: 'Sesión sin terminar',
       cuerpo: `
-        <p>Dejaste una sesión de <strong>${sesion.modo === 'examen' ? 'examen modelo' : sesion.modo === 'repaso' ? 'repaso de errores' : 'práctica'}</strong> en <strong>${escapeHtml(sesion.bancoNombre)}</strong>.</p>
+        <p>Dejaste una sesión de <strong>${sesion.modo === 'examen' ? 'examen modelo' : sesion.modo === 'repaso' ? 'repaso espaciado' : sesion.modo === 'aprender' ? 'aprender · tarjetas' : 'práctica'}</strong> en <strong>${escapeHtml(sesion.bancoNombre)}</strong>.</p>
         <p class="mt-2">Ibas por la pregunta <strong>${sesion.actual + 1} de ${sesion.preguntas.length}</strong>${sesion.modo === 'examen' && sesion.restanteSeg != null ? ` y quedaban <strong>${formatearTiempo(sesion.restanteSeg)}</strong>.` : '.'}</p>
         <p class="texto-xs texto-faint mt-2">Si la descartás, se pierde el progreso de esta sesión.</p>`,
       acciones: [
@@ -12019,6 +12403,7 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
     if (!sesion) return;
 
     const resultado = calcularResultado(sesion, automatico);
+    resultado.srs = registrarSrsSesion(sesion);
     state.ultimoResultado = resultado;
     safeSet(K.ultimo, resultado);
 
@@ -12097,6 +12482,7 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
     if (!sesion || state.pantalla !== 'examen') return;
     const pregunta = sesion.preguntas[sesion.actual];
     if (!pregunta || indice < 0 || indice >= pregunta.opciones.length) return;
+    if (sesion.modo === 'aprender') return;
     if (sesion.modo !== 'examen' && sesion.respuestas[sesion.actual] != null) return;
 
     sesion.respuestas[sesion.actual] = indice;
@@ -12206,9 +12592,36 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
     const sesion = state.sesion;
     if (!sesion || sesion.modo === 'examen') return;
     sesion.respuestas[sesion.actual] = null;
+    if (Array.isArray(sesion.reveladas)) sesion.reveladas[sesion.actual] = false;
+    if (Array.isArray(sesion.autoevaluaciones)) sesion.autoevaluaciones[sesion.actual] = null;
     guardarSesion();
-    render({ focus: '.opciones input' });
+    render({ focus: sesion.modo === 'aprender' ? '#btn-aprender-revelar' : '.opciones input' });
     anunciar('Podés responder de nuevo.');
+  }
+
+  function revelarAprender() {
+    const sesion = state.sesion;
+    if (!sesion || sesion.modo !== 'aprender') return;
+    if (!Array.isArray(sesion.reveladas)) sesion.reveladas = sesion.preguntas.map(() => false);
+    sesion.reveladas[sesion.actual] = true;
+    guardarSesion();
+    state._foco = '#feedback';
+    render();
+  }
+
+  function autoevaluarAprender(nivel) {
+    const sesion = state.sesion;
+    if (!sesion || sesion.modo !== 'aprender') return;
+    const pregunta = sesion.preguntas[sesion.actual];
+    if (!pregunta) return;
+    if (!Array.isArray(sesion.autoevaluaciones)) sesion.autoevaluaciones = sesion.preguntas.map(() => null);
+    const correcta = pregunta.opciones.findIndex((o) => o.ok);
+    sesion.respuestas[sesion.actual] = correcta;
+    sesion.autoevaluaciones[sesion.actual] = nivel;
+    guardarSesion();
+    state._foco = '#feedback';
+    render();
+    anunciar(nivel === 'sabia' ? 'Marcada como sabida.' : nivel === 'dude' ? 'Marcada como dudada.' : 'Marcada como no sabida.');
   }
 
   function marcarDificil(pid) {
@@ -12665,6 +13078,28 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
       case 'anterior':
         navegar(-1);
         break;
+      case 'aprender-revelar':
+        revelarAprender();
+        break;
+      case 'aprender-sabia':
+        autoevaluarAprender('sabia');
+        break;
+      case 'aprender-dude':
+        autoevaluarAprender('dude');
+        break;
+      case 'aprender-no':
+        autoevaluarAprender('no');
+        break;
+      case 'repaso-banco': {
+        const banco = bancoPorId(el.dataset.id) || bancoActual();
+        if (!banco) {
+          toast('No se encontró el banco.', 'error');
+          break;
+        }
+        state._origenEstudio = null;
+        iniciarSesion(banco, { ...state.prefs, modo: 'repaso', bloque: '__todos__', cantidad: 0 });
+        break;
+      }
       case 'siguiente': {
         const sesion = state.sesion;
         if (sesion && sesion.actual === sesion.preguntas.length - 1) pedirEntregar();
@@ -12918,6 +13353,21 @@ pedido 1 ── N detalle_pedido N ── 1 producto N ── 1 gama_producto</p
       evento.preventDefault();
       alternarMarcada();
       return;
+    }
+
+    if (sesion.modo === 'aprender') {
+      const revelada = (sesion.reveladas || [])[sesion.actual];
+      const autoevaluada = (sesion.autoevaluaciones || [])[sesion.actual];
+      if (!revelada && tecla === 'Enter' && !(objetivo.closest && objetivo.closest('button, a'))) {
+        evento.preventDefault();
+        revelarAprender();
+        return;
+      }
+      if (revelada && !autoevaluada && ['1', '2', '3'].includes(tecla)) {
+        evento.preventDefault();
+        autoevaluarAprender(tecla === '1' ? 'sabia' : tecla === '2' ? 'dude' : 'no');
+        return;
+      }
     }
 
     if (tecla === 'Enter' || tecla === 'ArrowRight') {
